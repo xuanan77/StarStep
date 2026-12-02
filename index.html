@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -213,10 +212,10 @@ nav div{scrollbar-width:thin}
  <div class="card"><h2 data-i="mT"></h2><p data-i="mIntro"></p>
   <label><span data-i="mEx"></span><select id="mEx"><option value="0" data-i="mE1"></option><option value="1" data-i="mE2"></option><option value="2" data-i="mE3"></option><option value="3" data-i="mE4"></option></select></label>
   <div class="mstage"><canvas id="mc" width="640" height="480"></canvas><video id="mv" class="hid" playsinline muted></video></div>
-  <p class="mu" id="mMsg"></p><p class="mu" data-i="mPick"></p>
+  <p class="mu" id="mMsg"></p>
   <button class="btn" id="mCam" data-i="mCam"></button><button class="btn alt" id="mSw" data-i="mSw"></button><button class="btn alt" id="mOff" data-i="mOff"></button>
   <label><span data-i="mSens"></span> <b id="vSens"></b><input type="range" id="mSens" min="1" max="10" step="1" value="4"></label>
-  <button class="btn alt" id="mSetS" data-i="mStart"></button><button class="btn alt" id="mSetT" data-i="mTarget"></button>
+  <div class="subtabs" id="mModes"><button data-mm="C" data-i="mModeC"></button><button data-mm="S" data-i="mModeS"></button><button data-mm="T" data-i="mModeT"></button></div><p class="mu" id="mHint"></p>
   <button class="btn" id="mGo" data-i="mGo"></button><button class="btn alt" id="mEnd" data-i="mEnd"></button>
   <div class="stats"><div><b id="mReps">0</b><span data-i="mReps"></span></div><div><b id="mMetV">0</b><span data-i="mMet"></span></div><div><b id="mAccV">0%</b><span data-i="mAcc"></span></div></div>
   <p class="mu" data-i="mRule"></p><p class="mu" data-i="priv"></p></div>
@@ -480,6 +479,12 @@ tyGame:["游戏","Game","게임"],tyAtr:["前屈","Forward bend","전굴"],tyPho
 dReps:["次","reps","회"],dMet:["达标","on target","달성"],dHits:["命中","hits","적중"]
 };
 Object.assign(S,S2);
+Object.assign(S,{
+mModeC:["① 选标记颜色","1) Pick colour","① 색 선택"],mModeS:["② 点选起点","2) Tap start","② 시작점 터치"],mModeT:["③ 点选目标","3) Tap target","③ 목표점 터치"],
+mHC:["请在画面中点一下贴纸，选取它的颜色。","Tap the marker in the picture to choose its colour.","화면에서 마커를 눌러 색을 선택하세요."],
+mHS:["请点击画面中动作的起点位置（绿圈 S）。可随时重新点击更改。","Tap where the movement starts (green ring S). Tap again any time to move it.","동작의 시작 위치를 터치하세요(녹색 원 S). 다시 터치해 옮길 수 있습니다."],
+mHT:["请点击画面中想要到达的目标位置（黄圈 T）。可随时重新点击更改。","Tap the target position (yellow ring T). Tap again any time to move it.","도달할 목표 위치를 터치하세요(노란 원 T). 다시 터치해 옮길 수 있습니다."]
+});
 
 // ---- records (localStorage with in-memory fallback)
 const LOGK='cpv_log';
@@ -603,9 +608,9 @@ function mLoop(){
  mx.save();if(mir){mx.translate(640,0);mx.scale(-1,1)}mx.drawImage(mv,0,0,640,480);mx.restore();
  msx.save();if(mir){msx.translate(160,0);msx.scale(-1,1)}msx.drawImage(mv,0,0,160,120);msx.restore();
  if(mCol){
-  const d=msx.getImageData(0,0,160,120).data,thr=20+(+$('mSens').value)*14,t2=thr*thr;let sxs=0,sys=0,n=0;
-  for(let i=0,p=0;i<d.length;i+=4,p++){const a=d[i]-mCol[0],b=d[i+1]-mCol[1],c=d[i+2]-mCol[2];if(a*a+b*b+c*c<t2){sxs+=p%160;sys+=(p/160)|0;n++}}
-  if(n>=10){const x=sxs/n*4,y=sys/n*4;mPos=mPos?{x:mPos.x*.5+x*.5,y:mPos.y*.5+y*.5}:{x,y};mSeen=now}else if(now-mSeen>800)mPos=null;
+  const d=msx.getImageData(0,0,160,120).data,thr=20+(+$('mSens').value)*14,t2=thr*thr,win=!!mPos,wx=win?mPos.x/4:0,wy=win?mPos.y/4:0;let sxs=0,sys=0,n=0;
+  for(let i=0,p=0;i<d.length;i+=4,p++){const px_=p%160,py_=(p/160)|0;if(win&&(Math.abs(px_-wx)>20||Math.abs(py_-wy)>20))continue;const a=d[i]-mCol[0],b=d[i+1]-mCol[1],c=d[i+2]-mCol[2];if(a*a+b*b+c*c<t2){sxs+=px_;sys+=py_;n++}}
+  if(n>=14){const x=sxs/n*4,y=sys/n*4;mPos=mPos?{x:mPos.x*.65+x*.35,y:mPos.y*.65+y*.35}:{x,y};mSeen=now}else if(now-mSeen>800)mPos=null;
  }
  if(mSP&&mTP){mx.setLineDash([8,6]);mx.strokeStyle='rgba(255,255,255,.8)';mx.lineWidth=2;mx.beginPath();mx.moveTo(mSP.x,mSP.y);mx.lineTo(mTP.x,mTP.y);mx.stroke();mx.setLineDash([])}
  const ring=(p,c,l)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,16,0,7);mx.strokeStyle=c;mx.lineWidth=4;mx.stroke();mx.fillStyle=c;mx.font='bold 14px sans-serif';mx.textAlign='center';mx.fillText(l,p.x,p.y-22)};
@@ -619,16 +624,21 @@ function mLoop(){
  if(now-mFx<500){mx.globalAlpha=1-(now-mFx)/500;mx.font='48px serif';mx.textAlign='center';mx.fillText('✨',320,240);mx.globalAlpha=1}
 }
 function mUi(){const s=mSess||{reps:0,met:0,sum:0};$('mReps').textContent=s.reps;$('mMetV').textContent=s.met;$('mAccV').textContent=(s.reps?Math.round(100*s.sum/s.reps):0)+'%'}
+let mMode='C';
+function mHintUpd(){$('mHint').textContent=t({C:'mHC',S:'mHS',T:'mHT'}[mMode])}
+function mSetMode(m){mMode=m;document.querySelectorAll('[data-mm]').forEach(b=>b.classList.toggle('on',b.dataset.mm===m));mHintUpd()}
+document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>mSetMode(b.dataset.mm));
 mc.onclick=e=>{
- if(!mStream)return;const r=mc.getBoundingClientRect(),x=(e.clientX-r.left)*160/r.width|0,y=(e.clientY-r.top)*120/r.height|0;
- const d=msx.getImageData(Math.max(0,x-2),Math.max(0,y-2),5,5).data;let R=0,Gc=0,B=0,n=d.length/4;
- for(let i=0;i<d.length;i+=4){R+=d[i];Gc+=d[i+1];B+=d[i+2]}mCol=[R/n,Gc/n,B/n];mPos=null;
+ const r=mc.getBoundingClientRect(),X=(e.clientX-r.left)*640/r.width,Y=(e.clientY-r.top)*480/r.height;
+ if(mMode==='S'){mSP={x:X,y:Y};mSetMode('T');return}
+ if(mMode==='T'){mTP={x:X,y:Y};return}
+ if(!mStream)return;
+ const x=X/4|0,y=Y/4|0,d=msx.getImageData(Math.max(0,x-2),Math.max(0,y-2),5,5).data;let R=0,Gc=0,B=0,n=d.length/4;
+ for(let i=0;i<d.length;i+=4){R+=d[i];Gc+=d[i+1];B+=d[i+2]}mCol=[R/n,Gc/n,B/n];mPos=null;mSetMode('S');
 };
 $('mCam').onclick=()=>{if(!mStream)mCamOn()};
 $('mSw').onclick=()=>{mFace=mFace==='user'?'environment':'user';if(mStream)mCamOn()};
 $('mOff').onclick=mOff;
-$('mSetS').onclick=()=>{if(mPos)mSP={x:mPos.x,y:mPos.y};else $('mMsg').textContent=t('mLost')};
-$('mSetT').onclick=()=>{if(mPos)mTP={x:mPos.x,y:mPos.y};else $('mMsg').textContent=t('mLost')};
 $('mGo').onclick=()=>{
  if(!mStream||!mCol||!mSP||!mTP||Math.hypot(mTP.x-mSP.x,mTP.y-mSP.y)<40){$('mMsg').textContent=t('mNeed');return}
  $('mMsg').textContent='';mSess={reps:0,met:0,sum:0,peak:0,moved:false};mUi();
@@ -691,13 +701,11 @@ $('lClear').onclick=()=>{if(confirm(t('lConfirm'))){LOG=[];saveLog();renderLog()
 
 // re-render language-dependent dynamic text
 function afterApply(){
- pDraw();renderWeek();
+ pDraw();renderWeek();mHintUpd();
  if(qLast){const r=$('qRes');r.textContent=t('qScore').replace('{n}',qLast.n)+' '+t(['qLow','qMid','qHigh'][qLast.lv])}
  if($('log').classList.contains('on'))renderLog();
 }
-subShow('q');
+subShow('q');mSetMode('C');
 
 apply();show('home');
 </script></body></html>
-
-</body></html>
