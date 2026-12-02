@@ -230,9 +230,9 @@ nav div{scrollbar-width:thin}
   <div class="mstage"><canvas id="mc" width="640" height="480"></canvas><video id="mv" class="hid" playsinline muted></video></div>
   <p class="mu" id="mMsg"></p><p class="mu" id="mStatus"></p>
   <button class="btn" id="mCam" data-i="mCam"></button><button class="btn alt" id="mSw" data-i="mSw"></button><button class="btn alt" id="mOff" data-i="mOff"></button>
-  <div id="ciBox" style="display:none"><div class="subtabs"><button data-mm="S" data-i="kPS"></button><button data-mm="T" data-i="kPT"></button></div>
+  <div id="ciBox"><p class="mu"><b data-i="kGuideT"></b> <span data-i="kGuideD"></span></p><p class="mu" data-i="kJ"></p><div class="subtabs"><button data-mm="S" data-i="kPS"></button><button data-mm="T" data-i="kPT"></button></div>
    <p class="mu" id="mHint"></p>
-   <label><span data-i="kSize"></span> <b id="vSens"></b><input type="range" id="mSens" min="20" max="90" step="5" value="45"></label></div>
+   <label><span data-i="kSize"></span> <b id="vSens"></b><input type="range" id="mSens" min="20" max="90" step="5" value="45"></label><button class="btn alt" id="mClr" data-i="kClr"></button></div>
   <button class="btn" id="mGo" data-i="mGo"></button><button class="btn alt" id="mEnd" data-i="mEnd"></button>
   <div class="stats"><div><b id="mReps">0</b><span data-i="mReps"></span></div><div><b id="mMetV">0</b><span data-i="kTime"></span></div><div><b id="mAccV">0</b><span data-i="kPace"></span></div></div>
   <p class="mu" id="mRuleP"></p><p class="mu" data-i="priv"></p></div>
@@ -624,8 +624,12 @@ kE1:["举臂（手腕举过肩膀）","Arm raise (wrist above shoulder)","팔 �
 kPS:["① 点选起点圆","① Tap Start circle","① 시작 원 선택"],kPT:["② 点选目标圆","② Tap Target circle","② 목표 원 선택"],
 kHS:["点一下画面，放一个“起点”圆圈（圆圈会固定在点的位置）。","Tap the picture to place the Start circle; it stays where you tap.","화면을 터치해 ‘시작’ 원을 놓으세요. 터치한 곳에 고정됩니다."],
 kHT:["再点一下画面，放“目标”圆圈。肢体动到目标圈、再回到起点圈算一次。","Tap again to place the Target circle. Moving into Target and back into Start counts once.","다시 터치해 ‘목표’ 원을 놓으세요. 목표 원으로 갔다가 시작 원으로 돌아오면 1회입니다."],
+kGuideT:["起点与目标点（可手动添加）","Start & target points (add by hand)","시작·목표 점(직접 추가)"],
+kGuideD:["在画面上点一下放“起点”，再点一下放“目标”，孩子一看就懂：把手（或脚）从起点移到目标。骨架模式下，设置了两个点就按“关节进入目标圈、再回起点圈”计数；不设则按角度规则计数。","Tap the picture once for Start and once for Target, so a child can see: move the hand (or foot) from here to there. In skeleton mode, with both points set a repetition counts when the tracked joint enters the Target circle and returns to Start; without points the angle rules are used.","화면을 한 번 터치해 시작, 다시 터치해 목표를 놓으면 아이가 ‘여기서 저기로 손(발)을 옮긴다’는 것을 바로 알 수 있습니다. 골격 모드에서 두 점을 놓으면 관절이 목표 원에 들어갔다 시작 원으로 돌아올 때 1회로 세고, 없으면 각도 규칙을 씁니다."],
+kClr:["清除两个点","Clear both points","두 점 지우기"],kLS:["起点","Start","시작"],kLT:["目标","Target","목표"],
+kJ:["计数的关节：举臂/屈肘＝手腕，坐站＝头部，侧抬腿＝脚踝。","Tracked joint: wrist for arm raise / elbow bend, head for sit-to-stand, ankle for side leg raise.","추적 관절: 팔 들기·팔꿈치=손목, 앉았다 일어서기=머리, 다리 들기=발목."],
 kSize:["圆圈大小","Circle size","원 크기"],kTime:["用时（秒）","Time (s)","시간(초)"],kPace:["节奏（次/分）","Pace (reps/min)","속도(회/분)"],
-kRSk:["骨架计数规则：举臂＝手腕高过肩再放下；坐站＝肩膀升起再坐回；侧抬腿＝腿离开竖直线20°以上再收回；屈肘＝肘弯到60°以内再伸直。请正对摄像头，让相关身体部位入镜，光线明亮。","Skeleton rules: arm raise = wrist above shoulder then lowered; sit-to-stand = shoulders rise then sit back; side leg raise = leg beyond 20° from vertical then back; elbow bend = elbow under 60° then straightened. Face the camera with the relevant body parts in view and good light.","골격 규칙: 팔 들기=손목이 어깨 위로 갔다가 내림, 앉았다 일어서기=어깨가 올라갔다 다시 앉음, 다리 들기=수직선에서 20° 이상 벌렸다 복귀, 팔꿈치 굽히기=60° 이내로 굽혔다 폄. 카메라를 정면으로 보고 해당 부위가 보이게 하세요."],
+kRSk:["骨架计数规则：举臂＝手腕高过肩再放下；坐站＝肩膀升起再坐回；侧抬腿＝腿离开竖直线20°以上再收回；屈肘＝肘弯到60°以内再伸直。请正对摄像头，让相关身体部位入镜，光线明亮。若放了起点和目标圆圈，则改为按关节进出圆圈计数（见上方说明）。","Skeleton rules: arm raise = wrist above shoulder then lowered; sit-to-stand = shoulders rise then sit back; side leg raise = leg beyond 20° from vertical then back; elbow bend = elbow under 60° then straightened. Face the camera with the relevant body parts in view and good light. With Start/Target circles placed, counting uses the joint entering them instead (see above).","골격 규칙: 팔 들기=손목이 어깨 위로 갔다가 내림, 앉았다 일어서기=어깨가 올라갔다 다시 앉음, 다리 들기=수직선에서 20° 이상 벌렸다 복귀, 팔꿈치 굽히기=60° 이내로 굽혔다 폄. 카메라를 정면으로 보고 해당 부위가 보이게 하세요. 시작·목표 원을 놓으면 관절의 원 출입으로 셉니다."],
 kRCi:["圆圈规则：目标圈有动作→回到起点圈有动作，算一次。系统只检测画面里有没有动作，不能判断动作是否标准。","Circle rule: motion in the Target circle, then motion back in the Start circle, is one repetition. It only detects movement, not movement quality.","원 규칙: 목표 원에서 움직임 후 시작 원에서 움직임이 감지되면 1회입니다. 움직임만 감지하며 동작의 질은 판단하지 못합니다."],
 kLoad:["正在加载骨架识别模型（首次需联网，请稍等）…","Loading the skeleton model (internet needed the first time)…","골격 모델을 불러오는 중(처음에는 인터넷 필요)…"],
 kReady:["骨架识别已就绪。","Skeleton model ready.","골격 인식 준비 완료."],
@@ -653,7 +657,7 @@ async function mLoadModel(){
 }
 function mSetKind(k){
  mKind=k;document.querySelectorAll('[data-mmode]').forEach(b=>b.classList.toggle('on',b.dataset.mmode===k));
- $('ciBox').style.display=k==='ci'?'block':'none';$('mEx').parentNode.style.display=k==='sk'?'block':'none';
+ $('mEx').parentNode.style.display=k==='sk'?'block':'none';
  if(mSess)mEnd();mHintUpd();
 }
 document.querySelectorAll('[data-mmode]').forEach(b=>b.onclick=()=>{mSetKind(b.dataset.mmode);if(mKind==='sk'&&mStream&&!mLm&&mLmState!==1&&mLmState!==3)mLoadModel();if(mKind==='sk'&&mLmState===3){mLmState=0;mLoadModel()}});
@@ -707,7 +711,21 @@ function mSkeletonStep(now){
  mx.lineWidth=5;mx.lineCap='round';
  BONES.forEach(([a,b])=>{if(vis(l,a)&&vis(l,b)){mx.strokeStyle='rgba(124,183,255,.95)';mx.beginPath();mx.moveTo(X(l[a]),Y(l[a]));mx.lineTo(X(l[b]),Y(l[b]));mx.stroke()}});
  [11,12,13,14,15,16,23,24,25,26,27,28].forEach(i=>{if(vis(l,i)){mx.beginPath();mx.arc(X(l[i]),Y(l[i]),7,0,7);mx.fillStyle=(i===15||i===16||i===27||i===28)?'#ffc94d':'#5ccfb0';mx.fill();mx.strokeStyle='#fff';mx.lineWidth=2;mx.stroke()}});
- const ex=+$('mEx').value,m=mMetric(l,ex);
+ const ex=+$('mEx').value;
+ if(mSP&&mTP){ // guided mode: tracked joint must enter Target circle and come back to Start circle
+  const R=+$('mSens').value,ids=ex===1?[0,11,12]:ex===2?[27,28]:[15,16];
+  const pts=ids.filter(i=>vis(l,i)).map(i=>({x:X(l[i]),y:Y(l[i])}));
+  if(!pts.length){$('mMsg').textContent=t('kNoBody');return}
+  const inz=(P)=>pts.some(q=>Math.hypot(q.x-P.x,q.y-P.y)<=R),inS=inz(mSP),inT=inz(mTP);
+  pts.forEach(q=>{mx.beginPath();mx.arc(q.x,q.y,9,0,7);mx.strokeStyle='#fff';mx.lineWidth=3;mx.stroke()});
+  mZones(inS,inT,R);
+  if(mSess){if(inT)mSess.reached=true;if(mSess.reached&&inS&&now-mSess.last>500){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}}
+  mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,444,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
+  mx.fillText(mSess?t('mReps')+' '+mSess.reps+(mSess.reached?'   → '+t('kLS'):'   → '+t('kLT')):t('kLS')+' → '+t('kLT'),12,462);
+  return;
+ }
+ const m=mMetric(l,ex);
+ mZones(false,false,+$('mSens').value);
  if(!m){$('mMsg').textContent=t('kNoBody');return}
  const v=mSm==null?m.v:mSm*.5+m.v*.5;mSm=v;
  if(mSess){
@@ -718,6 +736,13 @@ function mSkeletonStep(now){
  mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,444,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
  mx.fillText(m.txt+(mSess?'   '+t('mReps')+' '+mSess.reps+(mSess.reached?'  ↓':'  ↑'):''),12,462);
 }
+function mZones(aS,aT,R){
+ const zone=(p,col,label,on)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,R,0,7);mx.fillStyle=on?col+'aa':col+'55';mx.fill();mx.lineWidth=5;mx.strokeStyle=col;mx.stroke();mx.fillStyle='#fff';mx.strokeStyle='rgba(0,0,0,.55)';mx.lineWidth=4;mx.font='bold 20px system-ui,sans-serif';mx.textAlign='center';mx.textBaseline='middle';mx.strokeText(label,p.x,p.y+1);mx.fillText(label,p.x,p.y+1)};
+ if(mSP&&mTP){const dx=mTP.x-mSP.x,dy=mTP.y-mSP.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,x1=mSP.x+ux*R,y1=mSP.y+uy*R,x2=mTP.x-ux*R,y2=mTP.y-uy*R;
+  mx.setLineDash([10,8]);mx.strokeStyle='rgba(255,255,255,.9)';mx.lineWidth=4;mx.beginPath();mx.moveTo(x1,y1);mx.lineTo(x2,y2);mx.stroke();mx.setLineDash([]);
+  mx.fillStyle='rgba(255,255,255,.95)';mx.beginPath();mx.moveTo(x2,y2);mx.lineTo(x2-ux*18+uy*10,y2-uy*18-ux*10);mx.lineTo(x2-ux*18-uy*10,y2-uy*18+ux*10);mx.closePath();mx.fill()}
+ zone(mSP,'#5ccfb0','🏁 '+t('kLS'),aS);zone(mTP,'#ffc94d','⭐ '+t('kLT'),aT);
+}
 function mCircleStep(now){
  const R=+$('mSens').value;
  msx.save();if(mFace==='user'){msx.translate(64,0);msx.scale(-1,1)}msx.drawImage(mv,0,0,64,48);msx.restore();
@@ -726,9 +751,7 @@ function mCircleStep(now){
  mPrev=g;
  const aS=mSP?zoneAct(mSP,R)>.2:false,aT=mTP?zoneAct(mTP,R)>.2:false;
  mAct.S=aS?mAct.S+1:0;mAct.T=aT?mAct.T+1:0;
- const zone=(p,col,label,on)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,R,0,7);mx.fillStyle=on?col+'aa':col+'44';mx.fill();mx.lineWidth=4;mx.strokeStyle=col;mx.stroke();mx.fillStyle='#fff';mx.font='bold 22px sans-serif';mx.textAlign='center';mx.textBaseline='middle';mx.fillText(label,p.x,p.y+1)};
- if(mSP&&mTP){mx.setLineDash([8,6]);mx.strokeStyle='rgba(255,255,255,.8)';mx.lineWidth=2;mx.beginPath();mx.moveTo(mSP.x,mSP.y);mx.lineTo(mTP.x,mTP.y);mx.stroke();mx.setLineDash([])}
- zone(mSP,'#5ccfb0','S',aS);zone(mTP,'#ffc94d','T',aT);
+ mZones(aS,aT,R);
  if(mSess&&mSP&&mTP){
   if(mAct.T>=2)mSess.reached=true;
   if(mSess.reached&&mAct.S>=2&&now-mSess.last>600){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}
@@ -751,7 +774,6 @@ function mHintUpd(){$('mHint').textContent=t(mMode==='T'?'kHT':'kHS');$('mRuleP'
 function mSetMode(m){mMode=m;document.querySelectorAll('[data-mm]').forEach(b=>b.classList.toggle('on',b.dataset.mm===m));mHintUpd()}
 document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>mSetMode(b.dataset.mm));
 mc.onclick=e=>{
- if(mKind!=='ci')return;
  const r=mc.getBoundingClientRect(),X=(e.clientX-r.left)*640/r.width,Y=(e.clientY-r.top)*480/r.height;
  if(mMode==='T'){mTP={x:X,y:Y}}else{mSP={x:X,y:Y};mSetMode('T')}
 };
@@ -770,6 +792,7 @@ function mEnd(){
 }
 $('mEnd').onclick=mEnd;
 $('mSens').oninput=()=>{$('vSens').textContent=$('mSens').value};$('vSens').textContent=$('mSens').value;
+$('mClr').onclick=()=>{mSP=null;mTP=null;mSetMode('S')};
 $('mEx').onchange=()=>{if(mSess)mEnd()};
 
 // ---- records: charts, history, export
