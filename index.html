@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -93,6 +92,21 @@ nav div{scrollbar-width:thin}
  section{display:none!important}section#log{display:block!important}
  .card{box-shadow:none;border:1px solid #999;break-inside:avoid}
 }
+[data-tab=pitch]::before{content:"🏆 "}
+.pit h3{margin:14px 0 4px;font-size:1.02rem}
+.pit .sc{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.78rem;font-weight:700;background:var(--a3);color:#4a3200;margin-left:6px}
+.pit ul{margin:4px 0 8px;padding-left:20px}.pit li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--c3);border:2px solid var(--bd);border-radius:14px;padding:6px 10px;font-size:.86rem;font-weight:600}
+.flow i{font-style:normal;color:var(--mu)}
+.pit details{background:var(--c1);border-radius:14px;padding:8px 12px;margin:7px 0}
+.pit details:nth-of-type(2n){background:var(--c2)}
+.pit summary{font-weight:700;cursor:pointer}
+.tmr{font-size:2.4rem;font-weight:800;color:var(--lk);text-align:center;margin:4px 0}
+.seg{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:12px;margin:4px 0;background:var(--c3)}
+.seg.on{background:var(--a2);color:#073b2e;font-weight:700}
+.pit table{width:100%;border-collapse:collapse;font-size:.86rem}.pit td,.pit th{border-bottom:1px solid var(--bd);padding:6px 6px;text-align:left;vertical-align:top}
+@media print{section#pitch{display:none!important}}
 </style></head><body>
 <div class="bg" aria-hidden="true"><span>🎈</span><span>⭐</span><span>☁️</span><span>🦋</span><span>🌈</span><span>🐥</span></div>
 <header class="hero"><div class="hin">
@@ -113,7 +127,7 @@ nav div{scrollbar-width:thin}
 </header>
 <nav><div id="tabs">
  <button data-tab="home" data-i="nHome"></button><button data-tab="design" data-i="nDesign"></button>
- <button data-tab="play" data-i="nPlay"></button><button data-tab="marker" data-i="nMarker"></button><button data-tab="spine" data-i="nSpine"></button><button data-tab="log" data-i="nLog"></button><button data-tab="app" data-i="nApp"></button>
+ <button data-tab="play" data-i="nPlay"></button><button data-tab="marker" data-i="nMarker"></button><button data-tab="spine" data-i="nSpine"></button><button data-tab="log" data-i="nLog"></button><button data-tab="pitch" data-i="nPitch"></button><button data-tab="app" data-i="nApp"></button>
 </div></nav>
 <main>
 <section id="home">
@@ -122,7 +136,7 @@ nav div{scrollbar-width:thin}
   <p class="mu"><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1483370/pdf" target="_blank" rel="noopener">Frontiers in Psychology 2025</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10875340" target="_blank" rel="noopener">PMC10875340</a> · <a href="https://turkarchpediatr.org/index.php/pub/article/view/1907" target="_blank" rel="noopener">Turk Arch Pediatr</a></p></div>
  <div class="card"><h2 data-i="howT"></h2><p data-i="how"></p></div>
   <div class="card"><h2 data-i="toolsT"></h2>
-  <button class="btn" data-go="design" data-i="nDesign"></button><button class="btn" data-go="play" data-i="nPlay"></button><button class="btn" data-go="marker" data-i="nMarker"></button><button class="btn alt" data-go="spine" data-i="nSpine"></button><button class="btn alt" data-go="log" data-i="nLog"></button></div>
+  <button class="btn" data-go="design" data-i="nDesign"></button><button class="btn" data-go="play" data-i="nPlay"></button><button class="btn" data-go="marker" data-i="nMarker"></button><button class="btn alt" data-go="spine" data-i="nSpine"></button><button class="btn alt" data-go="log" data-i="nLog"></button><button class="btn alt" data-go="pitch" data-i="nPitch"></button></div>
  <div class="card" id="weekCard"><h2 data-i="weekT"></h2>
   <div class="stats"><div><b id="wSess">0</b><span data-i="wkSess"></span></div><div><b id="wAtr">—</b><span data-i="wkAtr"></span></div><div><b id="wGame">—</b><span data-i="wkGame"></span></div><div><b id="wMk">—</b><span data-i="wkMk"></span></div></div>
   <div class="bar"><i id="wBar"></i></div>
@@ -210,16 +224,18 @@ nav div{scrollbar-width:thin}
 </section>
 
 <section id="marker">
- <div class="card"><h2 data-i="mT"></h2><p data-i="mIntro"></p>
-  <label><span data-i="mEx"></span><select id="mEx"><option value="0" data-i="mE1"></option><option value="1" data-i="mE2"></option><option value="2" data-i="mE3"></option><option value="3" data-i="mE4"></option></select></label>
+ <div class="card"><h2 data-i="mT"></h2><p data-i="kIntro"></p>
+  <div class="subtabs"><button data-mmode="sk" data-i="kSk"></button><button data-mmode="ci" data-i="kCi"></button></div>
+  <label><span data-i="mEx"></span><select id="mEx"><option value="0" data-i="kE1"></option><option value="1" data-i="kE2"></option><option value="2" data-i="kE3"></option><option value="3" data-i="kE4"></option></select></label>
   <div class="mstage"><canvas id="mc" width="640" height="480"></canvas><video id="mv" class="hid" playsinline muted></video></div>
-  <p class="mu" id="mMsg"></p><p class="mu" data-i="mPick"></p>
+  <p class="mu" id="mMsg"></p><p class="mu" id="mStatus"></p>
   <button class="btn" id="mCam" data-i="mCam"></button><button class="btn alt" id="mSw" data-i="mSw"></button><button class="btn alt" id="mOff" data-i="mOff"></button>
-  <label><span data-i="mSens"></span> <b id="vSens"></b><input type="range" id="mSens" min="1" max="10" step="1" value="4"></label>
-  <button class="btn alt" id="mSetS" data-i="mStart"></button><button class="btn alt" id="mSetT" data-i="mTarget"></button>
+  <div id="ciBox" style="display:none"><div class="subtabs"><button data-mm="S" data-i="kPS"></button><button data-mm="T" data-i="kPT"></button></div>
+   <p class="mu" id="mHint"></p>
+   <label><span data-i="kSize"></span> <b id="vSens"></b><input type="range" id="mSens" min="20" max="90" step="5" value="45"></label></div>
   <button class="btn" id="mGo" data-i="mGo"></button><button class="btn alt" id="mEnd" data-i="mEnd"></button>
-  <div class="stats"><div><b id="mReps">0</b><span data-i="mReps"></span></div><div><b id="mMetV">0</b><span data-i="mMet"></span></div><div><b id="mAccV">0%</b><span data-i="mAcc"></span></div></div>
-  <p class="mu" data-i="mRule"></p><p class="mu" data-i="priv"></p></div>
+  <div class="stats"><div><b id="mReps">0</b><span data-i="mReps"></span></div><div><b id="mMetV">0</b><span data-i="kTime"></span></div><div><b id="mAccV">0</b><span data-i="kPace"></span></div></div>
+  <p class="mu" id="mRuleP"></p><p class="mu" data-i="priv"></p></div>
 </section>
 
 <section id="log">
@@ -228,7 +244,17 @@ nav div{scrollbar-width:thin}
   <div class="chartc"><h3 data-i="lCh2"></h3><canvas id="ch2" width="600" height="200"></canvas></div>
   <div class="chartc"><h3 data-i="lCh3"></h3><canvas id="ch3" width="600" height="200"></canvas></div></div>
  <div class="card"><h2 data-i="lHist"></h2><div id="lList" style="overflow-x:auto"></div>
-  <button class="btn" id="lCsv" data-i="lCsv"></button><button class="btn alt" id="lPrint" data-i="lPrint"></button><button class="btn alt" id="lClear" data-i="lClear"></button></div>
+  <button class="btn" id="lCsv" data-i="lCsv"></button><button class="btn alt" id="lPrint" data-i="lPrint"></button><button class="btn alt" id="lClear" data-i="lClear"></button><button class="btn alt" id="lDemo" data-i="lDemo"></button><button class="btn alt" id="lDemoX" data-i="lDemoX"></button><p class="mu" data-i="lDemoTip"></p></div>
+</section>
+
+<section id="pitch" class="pit">
+ <div class="card"><h2 data-i="pT"></h2><p class="mu" data-i="pSub"></p><div id="pitBody"></div></div>
+ <div class="card"><h2 data-i="tmT"></h2><p class="mu" data-i="tmTip"></p>
+  <label><span data-i="tmMin"></span><input type="number" id="tmMin" min="1" max="30" value="5"></label>
+  <div class="tmr" id="tmV">05:00</div><div id="tmSegs"></div>
+  <button class="btn" id="tmGo" data-i="tmGo"></button><button class="btn alt" id="tmRst" data-i="tmRst"></button></div>
+ <div class="card"><h2 data-i="qaT"></h2><div id="qaBody"></div></div>
+ <div class="card"><h2 data-i="rbT"></h2><p class="mu" data-i="rbTip"></p><div style="overflow-x:auto"><table id="rbTbl"></table></div></div>
 </section>
 
 <section id="app">
@@ -480,6 +506,12 @@ tyGame:["游戏","Game","게임"],tyAtr:["前屈","Forward bend","전굴"],tyPho
 dReps:["次","reps","회"],dMet:["达标","on target","달성"],dHits:["命中","hits","적중"]
 };
 Object.assign(S,S2);
+Object.assign(S,{
+mModeC:["① 选标记颜色","1) Pick colour","① 색 선택"],mModeS:["② 点选起点","2) Tap start","② 시작점 터치"],mModeT:["③ 点选目标","3) Tap target","③ 목표점 터치"],
+mHC:["请在画面中点一下贴纸，选取它的颜色。","Tap the marker in the picture to choose its colour.","화면에서 마커를 눌러 색을 선택하세요."],
+mHS:["请点击画面中动作的起点位置（绿圈 S）。可随时重新点击更改。","Tap where the movement starts (green ring S). Tap again any time to move it.","동작의 시작 위치를 터치하세요(녹색 원 S). 다시 터치해 옮길 수 있습니다."],
+mHT:["请点击画面中想要到达的目标位置（黄圈 T）。可随时重新点击更改。","Tap the target position (yellow ring T). Tap again any time to move it.","도달할 목표 위치를 터치하세요(노란 원 T). 다시 터치해 옮길 수 있습니다."]
+});
 
 // ---- records (localStorage with in-memory fallback)
 const LOGK='cpv_log';
@@ -497,7 +529,7 @@ function renderWeek(){
  const wk=Date.now()-7*864e5,n=LOG.filter(e=>e.ts>=wk&&(e.type==='game'||e.type==='marker')).length;
  $('wSess').textContent=n;$('wGoal').value=GOAL;$('wBar').style.width=Math.min(100,100*n/GOAL)+'%';
  const a=lastOf('atr'),g=lastOf('game'),m=lastOf('marker');
- $('wAtr').textContent=a?a.deg+'°':'—';$('wGame').textContent=g?g.acc+'%':'—';$('wMk').textContent=m?m.acc+'%':'—';
+ $('wAtr').textContent=a?a.deg+'°':'—';$('wGame').textContent=g?g.acc+'%':'—';$('wMk').textContent=m?(m.reps!=null&&m.acc==null?m.reps+' '+t('dReps'):m.reps+' '+t('dReps')):'—';
 }
 $('wGoal').onchange=e=>{GOAL=Math.max(1,Math.min(21,+e.target.value||3));try{localStorage.setItem('cpv_goal',GOAL)}catch(x){}renderWeek()};
 
@@ -583,63 +615,162 @@ $('aSave').onclick=()=>{
  addLog({type:'atr',deg:+v.toFixed(1)});
 };
 
-// ---- marker tracking (colour centroid)
-const mc=$('mc'),mx=mc.getContext('2d'),mv=$('mv'),ms=document.createElement('canvas');ms.width=160;ms.height=120;
-const msx=ms.getContext('2d',{willReadFrequently:true});
-let mStream=null,mFace='user',mRaf=0,mCol=null,mPos=null,mSP=null,mTP=null,mSess=null,mSeen=0,mFx=0;
+// ---- marker exercise: skeleton tracking (MediaPipe Pose, no stickers) + fallback fixed-circle motion mode
+Object.assign(S,{
+mT:["无贴纸动作训练（骨架追踪）","Sticker-free exercise tracking (skeleton)","스티커 없는 운동 추적(골격)"],
+kIntro:["不需要贴纸：摄像头直接识别身体关节（肩、肘、腕、髋、膝、踝），自动数动作次数。画面只在本机处理。首次使用需要联网下载识别模型；如果加载失败，会自动改用“圆圈动作检测”。","No stickers: the camera finds your joints (shoulder, elbow, wrist, hip, knee, ankle) and counts repetitions. Video stays on the device. The first run downloads the model, so it needs internet; if loading fails it falls back to the circle-motion mode.","스티커 없이 카메라가 관절(어깨·팔꿈치·손목·엉덩이·무릎·발목)을 인식해 횟수를 셉니다. 영상은 기기 안에서만 처리됩니다. 처음에는 모델을 내려받아야 하므로 인터넷이 필요하며, 실패하면 원 동작 감지 모드로 전환됩니다."],
+kSk:["骨架追踪（推荐）","Skeleton (recommended)","골격 추적(권장)"],kCi:["圆圈动作检测","Circle motion","원 동작 감지"],
+kE1:["举臂（手腕举过肩膀）","Arm raise (wrist above shoulder)","팔 들기(손목이 어깨 위)"],kE2:["坐站转移（从坐到站）","Sit-to-stand","앉았다 일어서기"],kE3:["侧抬腿（腿向外抬）","Side leg raise","다리 옆으로 들기"],kE4:["屈肘（肘关节弯曲）","Elbow bend","팔꿈치 굽히기"],
+kPS:["① 点选起点圆","① Tap Start circle","① 시작 원 선택"],kPT:["② 点选目标圆","② Tap Target circle","② 목표 원 선택"],
+kHS:["点一下画面，放一个“起点”圆圈（圆圈会固定在点的位置）。","Tap the picture to place the Start circle; it stays where you tap.","화면을 터치해 ‘시작’ 원을 놓으세요. 터치한 곳에 고정됩니다."],
+kHT:["再点一下画面，放“目标”圆圈。肢体动到目标圈、再回到起点圈算一次。","Tap again to place the Target circle. Moving into Target and back into Start counts once.","다시 터치해 ‘목표’ 원을 놓으세요. 목표 원으로 갔다가 시작 원으로 돌아오면 1회입니다."],
+kSize:["圆圈大小","Circle size","원 크기"],kTime:["用时（秒）","Time (s)","시간(초)"],kPace:["节奏（次/分）","Pace (reps/min)","속도(회/분)"],
+kRSk:["骨架计数规则：举臂＝手腕高过肩再放下；坐站＝肩膀升起再坐回；侧抬腿＝腿离开竖直线20°以上再收回；屈肘＝肘弯到60°以内再伸直。请正对摄像头，让相关身体部位入镜，光线明亮。","Skeleton rules: arm raise = wrist above shoulder then lowered; sit-to-stand = shoulders rise then sit back; side leg raise = leg beyond 20° from vertical then back; elbow bend = elbow under 60° then straightened. Face the camera with the relevant body parts in view and good light.","골격 규칙: 팔 들기=손목이 어깨 위로 갔다가 내림, 앉았다 일어서기=어깨가 올라갔다 다시 앉음, 다리 들기=수직선에서 20° 이상 벌렸다 복귀, 팔꿈치 굽히기=60° 이내로 굽혔다 폄. 카메라를 정면으로 보고 해당 부위가 보이게 하세요."],
+kRCi:["圆圈规则：目标圈有动作→回到起点圈有动作，算一次。系统只检测画面里有没有动作，不能判断动作是否标准。","Circle rule: motion in the Target circle, then motion back in the Start circle, is one repetition. It only detects movement, not movement quality.","원 규칙: 목표 원에서 움직임 후 시작 원에서 움직임이 감지되면 1회입니다. 움직임만 감지하며 동작의 질은 판단하지 못합니다."],
+kLoad:["正在加载骨架识别模型（首次需联网，请稍等）…","Loading the skeleton model (internet needed the first time)…","골격 모델을 불러오는 중(처음에는 인터넷 필요)…"],
+kReady:["骨架识别已就绪。","Skeleton model ready.","골격 인식 준비 완료."],
+kFail:["骨架模型没能加载（可能没联网或网络受限），已自动切换到“圆圈动作检测”。","Could not load the skeleton model (offline or blocked), switched to the circle-motion mode.","골격 모델을 불러오지 못해 원 동작 감지 모드로 전환했습니다."],
+kNoBody:["没有看到人体：请后退一点，让上半身（腿部训练请让全身）完整入镜。","No body found: step back so your upper body (whole body for leg exercises) is in view.","사람이 보이지 않습니다. 뒤로 물러나 상체(다리 운동은 전신)가 보이게 하세요."],
+kNeedCam:["请先开启摄像头。","Start the camera first.","먼저 카메라를 켜세요."],
+mNeed:["请先开启摄像头，并点选起点和目标（两个圆圈要隔开一些）。","Start the camera and place a Start and a Target circle first (keep them apart).","먼저 카메라를 켜고 시작·목표 원을 놓으세요(서로 떨어져 있어야 함)."],
+wkMk:["最近动作训练次数","Last exercise reps","최근 운동 횟수"],lCh3:["动作训练次数趋势","Exercise reps trend","운동 횟수 추이"]
+});
+const mc=$('mc'),mx=mc.getContext('2d'),mv=$('mv'),ms=document.createElement('canvas');ms.width=64;ms.height=48;
+const msx=ms.getContext('2d',{willReadFrequently:true}),mmv=new Uint8Array(3072);
+let mStream=null,mFace='user',mRaf=0,mSP=null,mTP=null,mSess=null,mFx=0,mPrev=null,mAct={S:0,T:0},mMode='S',mUiT=0;
+let mKind='sk',mLm=null,mLmState=0,mLastVT=-1,mPoseTs=0,mBody=0,mSm=null;
+const MPV='0.10.14',MPBASE='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV,
+ MPMODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+async function mLoadModel(){
+ if(mLm)return true;if(mLmState===1)return false;mLmState=1;$('mStatus').textContent=t('kLoad');
+ try{
+  const mod=await import(MPBASE+'/vision_bundle.mjs');
+  const fs=await mod.FilesetResolver.forVisionTasks(MPBASE+'/wasm');
+  const mk=d=>mod.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MPMODEL,delegate:d},runningMode:'VIDEO',numPoses:1});
+  try{mLm=await mk('GPU')}catch(e){mLm=await mk('CPU')}
+  mLmState=2;$('mStatus').textContent=t('kReady');return true;
+ }catch(e){mLmState=3;$('mStatus').textContent=t('kFail');mSetKind('ci');return false}
+}
+function mSetKind(k){
+ mKind=k;document.querySelectorAll('[data-mmode]').forEach(b=>b.classList.toggle('on',b.dataset.mmode===k));
+ $('ciBox').style.display=k==='ci'?'block':'none';$('mEx').parentNode.style.display=k==='sk'?'block':'none';
+ if(mSess)mEnd();mHintUpd();
+}
+document.querySelectorAll('[data-mmode]').forEach(b=>b.onclick=()=>{mSetKind(b.dataset.mmode);if(mKind==='sk'&&mStream&&!mLm&&mLmState!==1&&mLmState!==3)mLoadModel();if(mKind==='sk'&&mLmState===3){mLmState=0;mLoadModel()}});
 async function mCamOn(){
  try{
   mTracks();mStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:mFace,width:640,height:480},audio:false});
-  mv.srcObject=mStream;await mv.play();$('mMsg').textContent='';cancelAnimationFrame(mRaf);mLoop();
+  mv.srcObject=mStream;await mv.play();$('mMsg').textContent='';mPrev=null;mLastVT=-1;cancelAnimationFrame(mRaf);mLoop();
+  if(mKind==='sk')mLoadModel();
  }catch(e){$('mMsg').textContent=t('camErr')}
 }
 function mTracks(){if(mStream){mStream.getTracks().forEach(x=>x.stop());mStream=null}}
-function mOff(){if(mSess)mEnd();cancelAnimationFrame(mRaf);mTracks();mx.clearRect(0,0,640,480);mPos=null}
-function mProg(){const dx=mTP.x-mSP.x,dy=mTP.y-mSP.y;return((mPos.x-mSP.x)*dx+(mPos.y-mSP.y)*dy)/(dx*dx+dy*dy)}
+function mOff(){if(mSess)mEnd();cancelAnimationFrame(mRaf);mTracks();mx.clearRect(0,0,640,480);mPrev=null}
+function zoneAct(p,r){
+ const cx_=p.x/10,cy_=p.y/10,rr=r/10;let n=0,m=0;
+ for(let y=Math.max(0,Math.floor(cy_-rr));y<=Math.min(47,Math.ceil(cy_+rr));y++)for(let x=Math.max(0,Math.floor(cx_-rr));x<=Math.min(63,Math.ceil(cx_+rr));x++){if((x-cx_)*(x-cx_)+(y-cy_)*(y-cy_)<=rr*rr){m++;n+=mmv[y*64+x]}}
+ return m?n/m:0;
+}
+// ---- skeleton helpers
+const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+const vis=(l,i)=>l[i]&&(l[i].visibility===undefined||l[i].visibility>.5);
+function ang(a,b,c){const v1=[a.x-b.x,a.y-b.y],v2=[c.x-b.x,c.y-b.y],d=Math.hypot(...v1)*Math.hypot(...v2);if(!d)return 180;return Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/d)))*180/Math.PI}
+// returns {val, up, down, label} or null when joints not visible. State hysteresis is applied by caller.
+function mMetric(l,ex){
+ if(!(vis(l,11)&&vis(l,12)))return null;
+ const sw=Math.hypot(l[11].x-l[12].x,l[11].y-l[12].y)||.2;
+ if(ex===0){ // wrist above shoulder, in shoulder-widths
+  let q=-9;[[11,15],[12,16]].forEach(([s_,w])=>{if(vis(l,w))q=Math.max(q,(l[s_].y-l[w].y)/sw)});
+  return q===-9?null:{v:q,up:.5,down:-.5,txt:q.toFixed(1)+' SW'};
+ }
+ if(ex===1){ // shoulder height rise relative to the start baseline
+  const y=(l[11].y+l[12].y)/2;if(mSess&&mSess.base==null)mSess.bs=(mSess.bs||[]).concat(y),mSess.bs.length>=8&&(mSess.base=mSess.bs.reduce((a,b)=>a+b)/mSess.bs.length);
+  if(!mSess||mSess.base==null)return {v:0,up:.45,down:.15,txt:'…'};
+  const q=(mSess.base-y)/sw;return {v:q,up:.45,down:.15,txt:q.toFixed(1)+' SW'};
+ }
+ if(ex===2){ // leg abduction angle from vertical
+  let a=-1;[[23,27],[24,28]].forEach(([h,k])=>{if(vis(l,h)&&vis(l,k)){a=Math.max(a,Math.atan2(Math.abs(l[k].x-l[h].x),Math.max(1e-3,l[k].y-l[h].y))*180/Math.PI)}});
+  return a<0?null:{v:a,up:20,down:10,txt:Math.round(a)+'°'};
+ }
+ let m=999;[[11,13,15],[12,14,16]].forEach(([a_,b_,c_])=>{if(vis(l,a_)&&vis(l,b_)&&vis(l,c_))m=Math.min(m,ang(l[a_],l[b_],l[c_]))});
+ return m===999?null:{v:m,low:true,up:60,down:130,txt:Math.round(m)+'°'};
+}
+function mSkeletonStep(now){
+ if(!mLm)return;
+ if(mv.currentTime===mLastVT)return;mLastVT=mv.currentTime;
+ mPoseTs=Math.max(mPoseTs+1,Math.round(now));
+ let res;try{res=mLm.detectForVideo(mv,mPoseTs)}catch(e){return}
+ const l=res&&res.landmarks&&res.landmarks[0];
+ if(!l){mBody=0;$('mMsg').textContent=t('kNoBody');return}
+ mBody=1;if($('mMsg').textContent===t('kNoBody'))$('mMsg').textContent='';
+ const mir=mFace==='user',X=p=>(mir?1-p.x:p.x)*640,Y=p=>p.y*480;
+ mx.lineWidth=5;mx.lineCap='round';
+ BONES.forEach(([a,b])=>{if(vis(l,a)&&vis(l,b)){mx.strokeStyle='rgba(124,183,255,.95)';mx.beginPath();mx.moveTo(X(l[a]),Y(l[a]));mx.lineTo(X(l[b]),Y(l[b]));mx.stroke()}});
+ [11,12,13,14,15,16,23,24,25,26,27,28].forEach(i=>{if(vis(l,i)){mx.beginPath();mx.arc(X(l[i]),Y(l[i]),7,0,7);mx.fillStyle=(i===15||i===16||i===27||i===28)?'#ffc94d':'#5ccfb0';mx.fill();mx.strokeStyle='#fff';mx.lineWidth=2;mx.stroke()}});
+ const ex=+$('mEx').value,m=mMetric(l,ex);
+ if(!m){$('mMsg').textContent=t('kNoBody');return}
+ const v=mSm==null?m.v:mSm*.5+m.v*.5;mSm=v;
+ if(mSess){
+  const hi=m.low?v<m.up:v>m.up,lo=m.low?v>m.down:v<m.down;
+  if(hi)mSess.reached=true;
+  if(mSess.reached&&lo&&now-mSess.last>500){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}
+ }
+ mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,444,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
+ mx.fillText(m.txt+(mSess?'   '+t('mReps')+' '+mSess.reps+(mSess.reached?'  ↓':'  ↑'):''),12,462);
+}
+function mCircleStep(now){
+ const R=+$('mSens').value;
+ msx.save();if(mFace==='user'){msx.translate(64,0);msx.scale(-1,1)}msx.drawImage(mv,0,0,64,48);msx.restore();
+ const d=msx.getImageData(0,0,64,48).data,g=new Uint8Array(3072);
+ for(let i=0;i<3072;i++){const v=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;g[i]=v;mmv[i]=mPrev&&Math.abs(v-mPrev[i])>28?1:0}
+ mPrev=g;
+ const aS=mSP?zoneAct(mSP,R)>.2:false,aT=mTP?zoneAct(mTP,R)>.2:false;
+ mAct.S=aS?mAct.S+1:0;mAct.T=aT?mAct.T+1:0;
+ const zone=(p,col,label,on)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,R,0,7);mx.fillStyle=on?col+'aa':col+'44';mx.fill();mx.lineWidth=4;mx.strokeStyle=col;mx.stroke();mx.fillStyle='#fff';mx.font='bold 22px sans-serif';mx.textAlign='center';mx.textBaseline='middle';mx.fillText(label,p.x,p.y+1)};
+ if(mSP&&mTP){mx.setLineDash([8,6]);mx.strokeStyle='rgba(255,255,255,.8)';mx.lineWidth=2;mx.beginPath();mx.moveTo(mSP.x,mSP.y);mx.lineTo(mTP.x,mTP.y);mx.stroke();mx.setLineDash([])}
+ zone(mSP,'#5ccfb0','S',aS);zone(mTP,'#ffc94d','T',aT);
+ if(mSess&&mSP&&mTP){
+  if(mAct.T>=2)mSess.reached=true;
+  if(mSess.reached&&mAct.S>=2&&now-mSess.last>600){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}
+  mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,0,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
+  mx.fillText(t('mReps')+' '+mSess.reps+(mSess.reached?'   → S':'   → T'),12,19);
+ }
+}
 function mLoop(){
  mRaf=requestAnimationFrame(mLoop);
  if(!mStream||mv.readyState<2)return;
- const mir=mFace==='user',now=performance.now();
- mx.save();if(mir){mx.translate(640,0);mx.scale(-1,1)}mx.drawImage(mv,0,0,640,480);mx.restore();
- msx.save();if(mir){msx.translate(160,0);msx.scale(-1,1)}msx.drawImage(mv,0,0,160,120);msx.restore();
- if(mCol){
-  const d=msx.getImageData(0,0,160,120).data,thr=20+(+$('mSens').value)*14,t2=thr*thr;let sxs=0,sys=0,n=0;
-  for(let i=0,p=0;i<d.length;i+=4,p++){const a=d[i]-mCol[0],b=d[i+1]-mCol[1],c=d[i+2]-mCol[2];if(a*a+b*b+c*c<t2){sxs+=p%160;sys+=(p/160)|0;n++}}
-  if(n>=10){const x=sxs/n*4,y=sys/n*4;mPos=mPos?{x:mPos.x*.5+x*.5,y:mPos.y*.5+y*.5}:{x,y};mSeen=now}else if(now-mSeen>800)mPos=null;
- }
- if(mSP&&mTP){mx.setLineDash([8,6]);mx.strokeStyle='rgba(255,255,255,.8)';mx.lineWidth=2;mx.beginPath();mx.moveTo(mSP.x,mSP.y);mx.lineTo(mTP.x,mTP.y);mx.stroke();mx.setLineDash([])}
- const ring=(p,c,l)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,16,0,7);mx.strokeStyle=c;mx.lineWidth=4;mx.stroke();mx.fillStyle=c;mx.font='bold 14px sans-serif';mx.textAlign='center';mx.fillText(l,p.x,p.y-22)};
- ring(mSP,'#5ccfb0','S');ring(mTP,'#ffd23f','T');
- if(mPos){mx.beginPath();mx.arc(mPos.x,mPos.y,10,0,7);mx.fillStyle='rgba(224,69,127,.85)';mx.fill();mx.strokeStyle='#fff';mx.lineWidth=2;mx.stroke()}
- if(mSess&&mPos&&mSP&&mTP){
-  const p=mProg();mSess.peak=Math.max(mSess.peak,p);if(p>.4)mSess.moved=true;
-  if(mSess.moved&&p<.25){const pk=mSess.peak,acc=pk<=1?pk:Math.max(0,2-pk);mSess.reps++;mSess.sum+=acc;if(acc>=.8)mSess.met++;mSess.moved=false;mSess.peak=0;mFx=now;mUi()}
- }
- if(mSess&&!mPos){mx.fillStyle='rgba(90,50,140,.75)';mx.fillRect(0,0,640,34);mx.fillStyle='#fff';mx.font='18px sans-serif';mx.textAlign='left';mx.fillText(t('mLost'),10,23)}
- if(now-mFx<500){mx.globalAlpha=1-(now-mFx)/500;mx.font='48px serif';mx.textAlign='center';mx.fillText('✨',320,240);mx.globalAlpha=1}
+ const now=performance.now();
+ mx.save();if(mFace==='user'){mx.translate(640,0);mx.scale(-1,1)}mx.drawImage(mv,0,0,640,480);mx.restore();
+ if(mKind==='sk')mSkeletonStep(now);else mCircleStep(now);
+ if(mSess&&now-mUiT>400){mUiT=now;mUi()}
+ if(now-mFx<500){mx.globalAlpha=1-(now-mFx)/500;mx.font='48px serif';mx.textAlign='center';mx.textBaseline='middle';mx.fillText('✨',320,240);mx.globalAlpha=1}
 }
-function mUi(){const s=mSess||{reps:0,met:0,sum:0};$('mReps').textContent=s.reps;$('mMetV').textContent=s.met;$('mAccV').textContent=(s.reps?Math.round(100*s.sum/s.reps):0)+'%'}
+function mStats(s){const sec=Math.round((performance.now()-s.start)/1000);$('mReps').textContent=s.reps;$('mMetV').textContent=sec;$('mAccV').textContent=sec>=5?(s.reps*60/sec).toFixed(1):'0';return sec}
+function mUi(){if(mSess)mStats(mSess)}
+function mHintUpd(){$('mHint').textContent=t(mMode==='T'?'kHT':'kHS');$('mRuleP').textContent=t(mKind==='sk'?'kRSk':'kRCi')}
+function mSetMode(m){mMode=m;document.querySelectorAll('[data-mm]').forEach(b=>b.classList.toggle('on',b.dataset.mm===m));mHintUpd()}
+document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>mSetMode(b.dataset.mm));
 mc.onclick=e=>{
- if(!mStream)return;const r=mc.getBoundingClientRect(),x=(e.clientX-r.left)*160/r.width|0,y=(e.clientY-r.top)*120/r.height|0;
- const d=msx.getImageData(Math.max(0,x-2),Math.max(0,y-2),5,5).data;let R=0,Gc=0,B=0,n=d.length/4;
- for(let i=0;i<d.length;i+=4){R+=d[i];Gc+=d[i+1];B+=d[i+2]}mCol=[R/n,Gc/n,B/n];mPos=null;
+ if(mKind!=='ci')return;
+ const r=mc.getBoundingClientRect(),X=(e.clientX-r.left)*640/r.width,Y=(e.clientY-r.top)*480/r.height;
+ if(mMode==='T'){mTP={x:X,y:Y}}else{mSP={x:X,y:Y};mSetMode('T')}
 };
 $('mCam').onclick=()=>{if(!mStream)mCamOn()};
 $('mSw').onclick=()=>{mFace=mFace==='user'?'environment':'user';if(mStream)mCamOn()};
 $('mOff').onclick=mOff;
-$('mSetS').onclick=()=>{if(mPos)mSP={x:mPos.x,y:mPos.y};else $('mMsg').textContent=t('mLost')};
-$('mSetT').onclick=()=>{if(mPos)mTP={x:mPos.x,y:mPos.y};else $('mMsg').textContent=t('mLost')};
 $('mGo').onclick=()=>{
- if(!mStream||!mCol||!mSP||!mTP||Math.hypot(mTP.x-mSP.x,mTP.y-mSP.y)<40){$('mMsg').textContent=t('mNeed');return}
- $('mMsg').textContent='';mSess={reps:0,met:0,sum:0,peak:0,moved:false};mUi();
+ if(!mStream){$('mMsg').textContent=t('kNeedCam');return}
+ if(mKind==='ci'&&(!mSP||!mTP||Math.hypot(mTP.x-mSP.x,mTP.y-mSP.y)<2*(+$('mSens').value)+10)){$('mMsg').textContent=t('mNeed');return}
+ if(mKind==='sk'&&!mLm){$('mMsg').textContent=t(mLmState===1?'kLoad':'kFail');return}
+ $('mMsg').textContent='';mSm=null;mSess={reps:0,reached:false,last:0,start:performance.now(),kind:mKind};mAct={S:0,T:0};mUi();
 };
 function mEnd(){
- const s=mSess;mSess=null;
- if(s&&s.reps>0)addLog({type:'marker',ex:+$('mEx').value,reps:s.reps,met:s.met,acc:Math.round(100*s.sum/s.reps)});
- if(s){$('mReps').textContent=s.reps;$('mMetV').textContent=s.met;$('mAccV').textContent=(s.reps?Math.round(100*s.sum/s.reps):0)+'%'}
+ const s=mSess;mSess=null;if(!s)return;
+ const sec=mStats(s);if(s.reps>0)addLog({type:'marker',ex:s.kind==='sk'?+$('mEx').value:-1,reps:s.reps,sec,kind:s.kind});
 }
 $('mEnd').onclick=mEnd;
 $('mSens').oninput=()=>{$('vSens').textContent=$('mSens').value};$('vSens').textContent=$('mSens').value;
+$('mEx').onchange=()=>{if(mSess)mEnd()};
 
 // ---- records: charts, history, export
 function chart(cvs,pts,ref,unit){
@@ -660,7 +791,7 @@ function descr(e){
   case'atr':return e.deg+'°';
   case'photo':return t('rSh')+' '+e.sh+'° · '+t('rWa')+' '+e.wa+'° · '+t('rHi')+' '+e.hi+'° · '+t('rTr')+' '+e.tr+'°';
   case'risk':return e.n+'/8 · '+t(['qLow','qMid','qHigh'][e.lv]);
-  case'marker':return t(['mE1','mE2','mE3','mE4'][e.ex]||'mE4')+' · '+e.reps+' '+t('dReps')+', '+e.met+' '+t('dMet')+', '+e.acc+'%';
+  case'marker':return (e.ex>=0?t(['kE1','kE2','kE3','kE4'][e.ex]):t('kCi'))+' · '+e.reps+' '+t('dReps')+(e.sec?', '+e.sec+' s':'');
  }
  return'';
 }
@@ -668,9 +799,9 @@ const TYN={game:'tyGame',atr:'tyAtr',photo:'tyPhoto',risk:'tyRisk',marker:'tyMk'
 function renderLog(){
  chart($('ch1'),LOG.filter(e=>e.type==='atr').map(e=>({ts:e.ts,v:e.deg})),7,'°');
  chart($('ch2'),LOG.filter(e=>e.type==='game').map(e=>({ts:e.ts,v:e.acc})),0,'%');
- chart($('ch3'),LOG.filter(e=>e.type==='marker').map(e=>({ts:e.ts,v:e.acc})),0,'%');
+ chart($('ch3'),LOG.filter(e=>e.type==='marker').map(e=>({ts:e.ts,v:e.reps})),0,'n');
  const rows=LOG.slice().reverse().slice(0,60);
- $('lList').innerHTML=rows.length?'<table class="tbl">'+rows.map(e=>'<tr><td>'+fmtD(e.ts)+'</td><td><span class="tag">'+t(TYN[e.type])+'</span>'+descr(e).replace(/</g,'&lt;')+'</td></tr>').join('')+'</table>':'<p class="mu">'+t('lEmpty')+'</p>';
+ $('lList').innerHTML=rows.length?'<table class="tbl">'+rows.map(e=>'<tr><td>'+fmtD(e.ts)+'</td><td><span class="tag">'+t(TYN[e.type])+'</span>'+descr(e).replace(/</g,'&lt;')+(e.demo?' <span class="tag">DEMO</span>':'')+'</td></tr>').join('')+'</table>':'<p class="mu">'+t('lEmpty')+'</p>';
 }
 function csvEsc(s){s=String(s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 $('lCsv').onclick=()=>{
@@ -681,7 +812,7 @@ $('lCsv').onclick=()=>{
   else if(e.type==='atr')rows.push([d,'forward_bend','ATR_deg',e.deg,'']);
   else if(e.type==='photo')rows.push([d,'back_photo','shoulder_tilt_deg',e.sh,'waist='+e.wa+';hip='+e.hi+';trunk_shift='+e.tr]);
   else if(e.type==='risk')rows.push([d,'checklist','items_ticked',e.n,'level='+e.lv]);
-  else if(e.type==='marker')rows.push([d,'marker','reach_pct',e.acc,'exercise='+e.ex+';reps='+e.reps+';on_target='+e.met]);
+  else if(e.type==='marker')rows.push([d,'marker','reps',e.reps,'exercise='+e.ex+';mode='+(e.kind||'')+';sec='+(e.sec||'')]);
  }
  const blob=new Blob(['﻿'+rows.map(r=>r.map(csvEsc).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=u;a.download='cp-rehab-records.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
@@ -690,14 +821,107 @@ $('lPrint').onclick=()=>{renderLog();window.print()};
 $('lClear').onclick=()=>{if(confirm(t('lConfirm'))){LOG=[];saveLog();renderLog();renderWeek()}};
 
 // re-render language-dependent dynamic text
+
+// ---- pitch / judging page
+Object.assign(S,{
+nPitch:["项目亮点·答辩","Pitch & Judging","프로젝트 소개·발표"],
+pT:["项目亮点（对照评审标准）","Project highlights (mapped to the judging criteria)","프로젝트 하이라이트(심사 기준 대응)"],
+pSub:["按评分表七个维度整理，答辩时可按顺序讲。所有说明均为原型阶段的真实状态，不夸大。","Organised by the seven scoring dimensions. Everything below reflects the true prototype stage.","채점표 7개 항목에 맞춰 정리했습니다. 모든 내용은 프로토타입 단계의 실제 상태입니다."],
+tmT:["答辩计时器","Presentation timer","발표 타이머"],tmTip:["按总时长自动分配各部分时间。","Splits your total time across the sections.","총 시간을 구간별로 자동 배분합니다."],tmMin:["总时长（分钟）","Total minutes","총 시간(분)"],tmGo:["开始/暂停","Start / pause","시작/일시정지"],tmRst:["重置","Reset","초기화"],
+qaT:["答辩常见提问与回答思路","Likely Q&A and suggested answers","예상 질문과 답변"],
+rbT:["评审标准自查表","Self-check against the rubric","심사 기준 자체 점검"],rbTip:["“待补”是诚实写出的不足，答辩时主动说明比被追问更好。","“To do” items are honest gaps; naming them first is stronger than being asked.","‘보완 필요’는 솔직한 한계입니다. 먼저 밝히는 편이 낫습니다."],
+rbH:[["评价项目","Criterion","항목"],["分值","Pts","배점"],["本作品的对应内容","Where it is addressed","대응 내용"],["待补","To do","보완"]],
+lDemo:["载入演示数据（答辩用）","Load demo data (for presentation)","데모 데이터 불러오기"],lDemoX:["清除演示数据","Remove demo data","데모 데이터 삭제"],lDemoTip:["演示数据是虚构的示例，只用于展示图表效果，请勿当作真实记录。","Demo data is fictional and only shows how the charts look; never treat it as real records.","데모 데이터는 가상의 예시이며 차트 표시용입니다. 실제 기록이 아닙니다."]
+});
+const PIT=[
+{h:["① 问题定义·必要性","① Problem & need","① 문제 정의·필요성"],pt:10,li:[
+["脑瘫儿童需要长期、重复的功能训练，但机构资源和家长时间有限，枯燥的训练很难坚持。","Children with cerebral palsy need long-term, repetitive training, but clinic resources and parents' time are limited and dull exercises are hard to keep up.","뇌성마비 아동은 장기간 반복 훈련이 필요하지만 기관 자원과 보호자 시간이 부족하고 지루한 훈련은 지속하기 어렵습니다."],
+["现有VR方案多依赖头显或专用设备，成本高、儿童佩戴不适，难以进入家庭。","Many VR solutions need headsets or special hardware: costly, uncomfortable for children, hard to bring home.","많은 VR 솔루션은 헤드셋·전용 장비가 필요해 비용이 높고 아동이 착용하기 불편하며 가정 보급이 어렵습니다."],
+["家庭训练缺少可量化的记录，治疗师难以远程了解依从性与进步。","Home training lacks quantified records, so therapists cannot easily follow adherence and progress remotely.","가정 훈련은 수치 기록이 부족해 치료사가 순응도와 진전을 원격으로 파악하기 어렵습니다."],
+["证据方面：2025年荟萃分析提示VR运动游戏对大运动与精细运动有益，但各研究结论并不一致，因此定位为常规康复的补充（来源见首页）。","Evidence: a 2025 meta-analysis suggests VR motion games help gross and fine motor skills, but findings are mixed, so we position it as a supplement to usual care (sources on the Home page).","근거: 2025년 메타분석은 VR 운동 게임이 대근육·소근육 기능에 도움이 될 수 있다고 하나 결과가 일관되지 않아 기존 재활의 보완으로 위치시킵니다(출처는 홈)."]]},
+{h:["② 创意性·独创性","② Creativity & originality","② 창의성·독창성"],pt:20,li:[
+["一个网页把“游戏化训练 + 自定义游戏设计 + 脊柱侧弯筛查 + 训练记录”放在一起，面向同一个孩子的完整家庭流程。","One web page combines gamified training, custom game design, scoliosis screening and progress records in a single home workflow.","게임형 훈련·맞춤 게임 설계·척추측만 선별·훈련 기록을 하나의 웹페이지에 통합했습니다."],
+["不需要头显、穿戴设备或安装：只用普通摄像头和浏览器，画面在本机处理。","No headset, wearable or install: just an ordinary camera and browser, with video processed on the device.","헤드셋·웨어러블·설치 없이 일반 카메라와 브라우저만 사용하며 영상은 기기 안에서 처리됩니다."],
+["治疗师或家长可以自己设计游戏（目标、时间、难度），孩子的参与感更强。","Therapists or parents design the game themselves (goal, time, difficulty), which raises the child's engagement.","치료사·보호자가 목표·시간·난이도를 직접 설계해 아동의 참여도를 높입니다."],
+["自适应难度：每5次为一个窗口，正确率≥80%升级，≤40%降级。","Adaptive difficulty: over a window of 5 trials, ≥80% levels up and ≤40% levels down.","적응형 난이도: 5회 구간에서 정확도 ≥80%면 상승, ≤40%면 하락합니다."],
+["中、英、韩三语切换，从一开始就面向跨国推广。","Chinese, English and Korean in one switch, built for international use from day one.","중·영·한 3개 언어를 지원해 처음부터 해외 확산을 염두에 두었습니다."]]},
+{h:["③ 技术实现·完成度","③ Technical implementation","③ 기술 구현·완성도"],pt:20,flow:["摄像头","骨架追踪(MediaPipe)","游戏判定","自适应难度","本地记录","图表/CSV","Camera","Skeleton (MediaPipe)","Game logic","Adaptive level","Local log","Charts/CSV"],li:[
+["单个HTML文件即可运行，Edge、Chrome及手机浏览器可直接打开，无需登录。","Runs from a single HTML file in Edge, Chrome and mobile browsers, no login.","단일 HTML 파일로 Edge·Chrome·모바일 브라우저에서 로그인 없이 실행됩니다."],
+["已实现：摄像头动作游戏、录像保存、无贴纸骨架追踪动作训练（含圆圈动作检测备用模式）、家长观察清单、背部照片姿势标注、手机传感器前屈角测量、训练曲线、CSV导出、打印报告、周目标卡。","Implemented: camera motion games, recording, sticker-free skeleton-tracked exercises (with a circle-motion fallback), parent checklist, back-photo posture marking, phone-sensor forward-bend angle, progress charts, CSV export, printable report, weekly goal card.","구현됨: 카메라 동작 게임, 녹화, 스티커 없는 골격 추적 운동(원 동작 감지 대체 모드), 보호자 체크리스트, 등 사진 자세 표시, 휴대폰 센서 전굴 각도, 추이 차트, CSV, 인쇄 보고서, 주간 목표."],
+["已在模拟摄像头环境下做过功能测试；尚未在大量真实设备和真实儿童上验证（见下方“待补”）。","Functionally tested with a simulated camera; not yet validated on many real devices or real children (see “To do” below).","가상 카메라로 기능 시험을 했으며 다양한 실제 기기·아동에서의 검증은 아직입니다(아래 ‘보완 필요’)."]]},
+{h:["④ 实用性","④ Practicality","④ 실용성"],pt:15,li:[
+["三步使用：治疗师/家长设置游戏 → 孩子对着摄像头玩 → 家长查看周卡片，把CSV或打印报告发给治疗师。","Three steps: therapist/parent sets up a game → the child plays in front of the camera → parent checks the weekly card and sends the CSV or printed report to the therapist.","3단계: 치료사/보호자가 게임 설정 → 아동이 카메라 앞에서 플레이 → 보호자가 주간 카드 확인 후 CSV·인쇄 보고서를 치료사에게 전달."],
+["首页的周目标进度条帮助家庭坚持，减少“玩一两次就放弃”。","The weekly goal bar on the Home page helps families keep going instead of quitting after a couple of tries.","홈의 주간 목표 막대가 꾸준한 사용을 돕습니다."],
+["游戏页带有安全提示卡（环境、距离、休息），脊柱筛查页给出就医提示。","The game page has a safety card (space, distance, breaks) and the screening page gives advice to see a clinician.","게임 페이지에 안전 안내(공간·거리·휴식), 선별 페이지에 진료 권고가 있습니다."]]},
+{h:["⑤ 现实可行性（数据·安全·隐私·法规）","⑤ Feasibility (data, safety, privacy, regulation)","⑤ 현실 가능성(데이터·안전·개인정보·규제)"],pt:15,li:[
+["隐私：摄像头画面只在本机处理；训练记录默认只存在本机浏览器里，不上传服务器；录像文件只下载到本机。","Privacy: camera video is processed on the device; records stay in the local browser by default, nothing is uploaded; recordings are only downloaded locally.","개인정보: 카메라 영상은 기기 내에서 처리되고 기록은 기본적으로 로컬 브라우저에만 저장되며 서버로 전송되지 않습니다."],
+["法规定位：目前是科普与训练辅助的教育/健康管理工具，不做诊断或治疗宣称；筛查结果只是参考值。若将来宣称诊疗用途，需按各国医疗器械规定评估（如中国NMPA、韩国MFDS、美国FDA）。","Regulatory position: today an educational / wellness training aid with no diagnostic or therapeutic claims; screening results are reference values only. Any future clinical claim would need assessment under national device rules (e.g. NMPA, MFDS, FDA).","규제 위치: 현재는 교육·건강관리 보조 도구이며 진단·치료 주장을 하지 않습니다. 선별 결과는 참고용입니다. 향후 임상 주장을 하려면 각국 의료기기 규정(NMPA·MFDS·FDA 등) 평가가 필요합니다."],
+["路线：浏览器版 → PWA → 手机应用封装 → 治疗师参与的小规模试点 → 正式研究。","Roadmap: browser version → PWA → packaged mobile app → small therapist-supervised pilot → formal study.","로드맵: 브라우저 버전 → PWA → 모바일 앱 → 치료사 참여 소규모 시범 → 정식 연구."]]},
+{h:["⑥ 经济性·扩展性","⑥ Cost-effectiveness & scalability","⑥ 경제성·확장성"],pt:10,li:[
+["零额外硬件成本：有摄像头的手机、平板或电脑就能用，机构和家庭都容易推广。","No extra hardware: any phone, tablet or PC with a camera works, easy for clinics and families to adopt.","추가 장비 없이 카메라가 있는 폰·태블릿·PC에서 작동해 기관과 가정 모두 도입이 쉽습니다."],
+["一份代码多平台使用（含小米、华为设备的浏览器）；之后可封装为应用。","One codebase across platforms (including Xiaomi and Huawei browsers), later packageable as an app.","하나의 코드로 여러 플랫폼(샤오미·화웨이 브라우저 포함)에서 사용하고 이후 앱으로 패키징할 수 있습니다."],
+["内容可扩展到其他疾病（如卒中、发育迟缓）、其他语言和其他机构；CSV可对接机构的记录系统。","Content can extend to other conditions (e.g. stroke, developmental delay), languages and institutions; CSV export can feed clinic record systems.","다른 질환(뇌졸중·발달지연 등)·언어·기관으로 확장 가능하며 CSV로 기관 기록 시스템과 연계할 수 있습니다."]]}
+];
+const SEG=[["问题与必要性","Problem & need","문제·필요성",.15],["方案与创新点","Solution & novelty","해법·혁신",.2],["现场演示","Live demo","시연",.35],["可行性与扩展","Feasibility & scale","가능성·확장",.15],["总结与提问","Wrap-up & Q&A","마무리·질의",.15]];
+const QA=[
+[["这和市面上的VR康复产品有什么不同？","How is this different from commercial VR rehab products?","시중 VR 재활 제품과 무엇이 다릅니까?"],["不用头显和专用设备，只用摄像头和浏览器；同时把游戏设计、筛查和记录放在一起，成本低、容易进入家庭。","No headset or special hardware, only camera and browser; it also bundles game design, screening and records, so it is cheap and home-friendly.","헤드셋·전용 장비 없이 카메라와 브라우저만 쓰고 게임 설계·선별·기록을 함께 제공해 저비용이며 가정에 적합합니다."]],
+[["动作识别准确吗？","How accurate is the motion detection?","동작 인식은 정확합니까?"],["动作训练用人体骨架识别（MediaPipe Pose）找出肩、肘、腕、髋、膝、踝等关节，按关节位置或角度计数，不需要贴纸。目前只是按简单阈值计数，还没有请治疗师对照验证精度，也没有评价动作是否标准。","Exercises use skeleton tracking (MediaPipe Pose) to find shoulders, elbows, wrists, hips, knees and ankles and count by joint position or angle, with no stickers. It uses simple thresholds, has not been validated against therapists, and does not judge movement quality.","운동은 골격 추적(MediaPipe Pose)으로 어깨·팔꿈치·손목·엉덩이·무릎·발목을 찾아 위치·각도로 셉니다. 단순 기준값이며 치료사 검증은 아직이고 동작의 질은 판단하지 못합니다."]],
+[["有临床效果证据吗？","Is there clinical evidence it works?","임상 효과 근거가 있습니까?"],["本作品是原型，自己没有做临床试验。引用的文献提示VR游戏可能有益，但研究结论不一致，所以我们定位为补充手段，并设计了前瞻性试点研究（见论文）。","This is a prototype with no clinical trial of its own. Cited reviews suggest VR games may help but results are mixed, so it is a supplement, and a prospective pilot is designed in the paper.","프로토타입이며 자체 임상시험은 없습니다. 인용 문헌은 VR 게임이 도움될 수 있으나 결과가 일관되지 않다고 하여 보완 수단으로 두고 시범 연구를 설계했습니다."]],
+[["孩子的隐私怎么保护？","How is the child's privacy protected?","아동의 개인정보는 어떻게 보호합니까?"],["画面只在本机处理，记录存在本机浏览器，不上传。以后若做云端功能，需要家长同意、数据加密并遵守各国个人信息保护法规。","Video is processed locally and records stay in the local browser. Any future cloud feature would need guardian consent, encryption and compliance with national data-protection law.","영상은 기기 내에서 처리되고 기록은 로컬에 저장됩니다. 향후 클라우드 기능은 보호자 동의·암호화·각국 개인정보 법규 준수가 필요합니다."]],
+[["算医疗器械吗？","Is it a medical device?","의료기기입니까?"],["现在定位为教育和训练辅助，不做诊断治疗宣称。如果要宣称诊疗用途，就必须按目标国家的医疗器械规定做评估和注册。","Currently an educational/training aid with no diagnostic or therapeutic claims. Any such claim would require assessment and registration under the target country's device rules.","현재는 교육·훈련 보조이며 진단·치료 주장을 하지 않습니다. 그러한 주장을 하려면 대상 국가의 의료기기 규정에 따른 평가·등록이 필요합니다."]],
+[["脊柱筛查可靠吗？","Is the scoliosis screening reliable?","척추측만 선별은 믿을 만합니까?"],["清单评分和照片倾斜提示是简单的参考方法，没有经过验证，不能替代医生检查；任何异常都提示去正规医院做X光评估。","The checklist score and photo-tilt flag are simple, non-validated aids and cannot replace a clinician; any concern should go to a hospital for formal assessment.","체크리스트 점수와 사진 기울기 표시는 검증되지 않은 간단한 참고 도구이며 의사 진찰을 대체할 수 없습니다."]],
+[["怎么赚钱、怎么推广？","What is the business model and how will it scale?","수익 모델과 확산 방법은?"],["核心功能零硬件成本，可面向机构、学校和家庭；后续可做治疗师版（多名患儿管理）和多语言内容包。具体定价要在试点之后再定。","Core features need no hardware, serving clinics, schools and families; later a therapist edition (multi-patient) and language/content packs. Pricing will be set after pilots.","핵심 기능은 장비 비용이 없어 기관·학교·가정에 적합하며 이후 치료사용(다수 아동 관리)과 언어·콘텐츠 팩을 제공합니다. 가격은 시범 이후 정합니다."]],
+[["最大的局限是什么？","What is the biggest limitation?","가장 큰 한계는 무엇입니까?"],["还没有在真实儿童和多种设备上做系统验证，动作判定也比较简单。所以下一步先做小规模试点，并和治疗师一起校准。","It has not been validated on real children and many devices, and motion judgement is simple. So the next step is a small pilot, calibrated with therapists.","실제 아동·다양한 기기에서의 체계적 검증이 없고 동작 판정이 단순합니다. 그래서 치료사와 함께 소규모 시범을 먼저 하겠습니다."]]
+];
+const RB=[
+[["问题定义·必要性","Problem & need","문제·필요성"],10,["①节：需求、现有不足、证据概览","Section ① and the Home evidence card","① 구간·홈의 근거 카드"],["补充一位治疗师/家长的真实访谈","Add a real therapist/parent interview","치료사·보호자 인터뷰 추가"]],
+[["创意性·独创性","Creativity","창의성"],20,["②节：免穿戴、游戏设计、筛查+训练一体、三语","Section ②: no wearables, game design, screening+training, 3 languages","② 구간: 무착용·게임 설계·통합·3개 언어"],["与2–3个现有产品做对照表","Add a comparison table with 2–3 existing products","기존 제품 2–3개와 비교표"]],
+[["技术实现·完成度","Technical implementation","기술 구현"],20,["③节与各功能页，可现场演示","Section ③ and the working pages, live demo","③ 구간과 각 기능 페이지 시연"],["真机多设备测试；骨架计数精度与治疗师对照验证","Test on real devices; validate skeleton counting against therapists","실기기 테스트·골격 계수 치료사 검증"]],
+[["实用性","Practicality","실용성"],15,["④节：三步流程、周卡片、CSV/打印","Section ④: 3-step flow, weekly card, CSV/print","④ 구간: 3단계·주간 카드·CSV/인쇄"],["让治疗师试用并收集反馈","Collect feedback from a trial therapist","치료사 시험 사용·피드백"]],
+[["现实可行性","Feasibility","현실 가능성"],15,["⑤节：本机处理隐私、安全提示、法规定位","Section ⑤: local privacy, safety card, regulatory stance","⑤ 구간: 로컬 개인정보·안전·규제"],["家长知情同意模板","Guardian consent template","보호자 동의서 양식"]],
+[["经济性·扩展性","Cost & scalability","경제성·확장성"],10,["⑥节：零硬件、多平台、可扩展病种","Section ⑥: no hardware, multi-platform, extensible","⑥ 구간: 무장비·다중 플랫폼·확장"],["简单成本与定价测算","Simple cost and pricing estimate","간단한 비용·가격 추정"]],
+[["发表·答辩","Presentation & Q&A","발표·질의"],10,["计时器 + 常见问答","Timer + likely Q&A","타이머 + 예상 질문"],["提前演练并掐时间","Rehearse against the clock","시간을 재며 리허설"]]
+];
+function pitchRender(){
+ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ $('pitBody').innerHTML=PIT.map(b=>'<h3>'+esc(b.h[L])+'<span class="sc">'+b.pt+'</span></h3>'+(b.flow?'<div class="flow">'+b.flow.slice(0,6).map((x,i)=>'<span>'+esc(b.flow[(L===0?0:6)+i])+'</span>').join('<i>→</i>')+'</div>':'')+'<ul>'+b.li.map(x=>'<li>'+esc(x[L])+'</li>').join('')+'</ul>').join('');
+ $('qaBody').innerHTML=QA.map(q=>'<details><summary>'+esc(q[0][L])+'</summary><p>'+esc(q[1][L])+'</p></details>').join('');
+ $('rbTbl').innerHTML='<tr>'+S.rbH.map(h=>'<th>'+esc(h[L])+'</th>').join('')+'</tr>'+RB.map(r=>'<tr><td>'+esc(r[0][L])+'</td><td>'+r[1]+'</td><td>'+esc(r[2][L])+'</td><td>'+esc(r[3][L])+'</td></tr>').join('');
+ tmDraw();
+}
+let tmLeft=300,tmRun=0,tmH=0;
+function tmTotal(){return Math.max(1,Math.min(30,+$('tmMin').value||5))*60}
+function tmDraw(){
+ const tot=tmTotal();if(!tmRun&&tmLeft>tot)tmLeft=tot;
+ const m=Math.floor(tmLeft/60),sc=tmLeft%60;$('tmV').textContent=String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0');
+ const el=tot-tmLeft;let acc=0,cur=SEG.length-1;
+ for(let i=0;i<SEG.length;i++){acc+=SEG[i][3]*tot;if(el<acc){cur=i;break}}
+ $('tmSegs').innerHTML=SEG.map((g,i)=>'<div class="seg'+(i===cur&&(tmRun||el>0)?' on':'')+'"><span>'+(i+1)+'. '+g[L]+'</span><span>'+(g[3]*tot/60).toFixed(1)+' min</span></div>').join('');
+}
+$('tmMin').oninput=()=>{if(!tmRun){tmLeft=tmTotal()}tmDraw()};
+$('tmGo').onclick=()=>{
+ if(tmRun){clearInterval(tmH);tmRun=0;return}
+ if(tmLeft<=0)tmLeft=tmTotal();
+ tmRun=1;tmH=setInterval(()=>{tmLeft--;if(tmLeft<=0){tmLeft=0;clearInterval(tmH);tmRun=0}tmDraw()},1000);
+};
+$('tmRst').onclick=()=>{clearInterval(tmH);tmRun=0;tmLeft=tmTotal();tmDraw()};
+// demo data (clearly labelled fictional)
+$('lDemo').onclick=()=>{
+ LOG=LOG.filter(e=>!e.demo);const now=Date.now(),D=864e5,add=[];
+ const acc=[48,55,52,63,70,66,78,84];const deg=[8.5,8.0,7.6,7.9,7.2,6.8];
+ acc.forEach((a,i)=>add.push({ts:now-(8-i)*D*.8,type:'game',name:'Demo',acc:a,hits:a,miss:100-a,lvl:Math.min(3,Math.floor(i/3)),goal:'demo',dur:60,demo:1}));
+ deg.forEach((d,i)=>add.push({ts:now-(6-i)*D,type:'atr',deg:d,demo:1}));
+ [8,10,12,15].forEach((r,i)=>add.push({ts:now-(4-i)*D*1.2,type:'marker',ex:0,reps:r,sec:60,kind:'sk',demo:1}));
+ LOG=LOG.concat(add).sort((x,y)=>x.ts-y.ts).slice(-500);saveLog();renderLog();renderWeek();
+};
+$('lDemoX').onclick=()=>{LOG=LOG.filter(e=>!e.demo);saveLog();renderLog();renderWeek()};
+
 function afterApply(){
- pDraw();renderWeek();
+ pDraw();renderWeek();pitchRender();mHintUpd();
  if(qLast){const r=$('qRes');r.textContent=t('qScore').replace('{n}',qLast.n)+' '+t(['qLow','qMid','qHigh'][qLast.lv])}
  if($('log').classList.contains('on'))renderLog();
 }
-subShow('q');
+subShow('q');mSetKind('sk');mSetMode('S');
 
 apply();show('home');
 </script></body></html>
-
-</body></html>
