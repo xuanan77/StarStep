@@ -214,8 +214,8 @@ nav div{scrollbar-width:thin}
   <div class="mstage"><canvas id="mc" width="640" height="480"></canvas><video id="mv" class="hid" playsinline muted></video></div>
   <p class="mu" id="mMsg"></p>
   <button class="btn" id="mCam" data-i="mCam"></button><button class="btn alt" id="mSw" data-i="mSw"></button><button class="btn alt" id="mOff" data-i="mOff"></button>
-  <label><span data-i="mSens"></span> <b id="vSens"></b><input type="range" id="mSens" min="1" max="10" step="1" value="4"></label>
-  <div class="subtabs" id="mModes"><button data-mm="C" data-i="mModeC"></button><button data-mm="S" data-i="mModeS"></button><button data-mm="T" data-i="mModeT"></button></div><p class="mu" id="mHint"></p>
+  <label><span data-i="mSens"></span> <b id="vSens"></b><input type="range" id="mSens" min="20" max="90" step="5" value="45"></label>
+  <div class="subtabs" id="mModes"><button data-mm="S" data-i="mModeS"></button><button data-mm="T" data-i="mModeT"></button></div><p class="mu" id="mHint"></p>
   <button class="btn" id="mGo" data-i="mGo"></button><button class="btn alt" id="mEnd" data-i="mEnd"></button>
   <div class="stats"><div><b id="mReps">0</b><span data-i="mReps"></span></div><div><b id="mMetV">0</b><span data-i="mMet"></span></div><div><b id="mAccV">0%</b><span data-i="mAcc"></span></div></div>
   <p class="mu" data-i="mRule"></p><p class="mu" data-i="priv"></p></div>
@@ -480,6 +480,15 @@ dReps:["次","reps","회"],dMet:["达标","on target","달성"],dHits:["命中",
 };
 Object.assign(S,S2);
 Object.assign(S,{
+mIntro:["不需要贴纸，也不追踪颜色。在画面上点选“起点”和“目标”两个圆圈，肢体运动到目标圈、再回到起点圈，就算一次。圆圈位置固定，点哪里就在哪里。","No sticker or colour tracking. Tap two circles on the picture, Start and Target; a repetition counts when the limb moves into the Target circle and back into the Start circle. The circles stay exactly where you tap.","스티커나 색 추적이 필요 없습니다. 화면에서 시작·목표 두 원을 터치하세요. 팔다리가 목표 원으로 갔다가 시작 원으로 돌아오면 1회입니다. 원은 터치한 곳에 고정됩니다."],
+mE1:["举臂","Arm raise","팔 들기"],mE2:["坐站转移","Sit-to-stand","앉았다 일어서기"],mE3:["侧抬腿","Side leg raise","다리 옆으로 들기"],
+mSens:["圆圈大小","Circle size","원 크기"],mMet:["用时（秒）","Time (s)","시간(초)"],mAcc:["节奏（次/分）","Pace (reps/min)","속도(회/분)"],
+mRule:["计数规则：目标圈有动作 → 回到起点圈有动作，算一次。系统只检测画面里的动作，不能判断动作是否标准。","Counting: movement in the Target circle, then movement back in the Start circle, is one repetition. The system only detects motion; it cannot judge movement quality.","계수 규칙: 목표 원에서 움직임이 감지된 뒤 시작 원에서 움직임이 감지되면 1회입니다. 움직임만 감지하며 동작의 질은 판단하지 못합니다."],
+mNeed:["请先开启摄像头，并点选起点和目标（两个圆圈要隔开一些）。","Start the camera and tap a Start and a Target point first (keep the circles apart).","먼저 카메라를 켜고 시작·목표 점을 터치하세요(두 원은 떨어져 있어야 합니다)."],
+wkMk:["最近标记点训练次数","Last marker-exercise reps","최근 마커 훈련 횟수"],
+lCh3:["标记点训练次数趋势","Marker-exercise reps trend","마커 훈련 횟수 추이"]
+});
+Object.assign(S,{
 mModeC:["① 选标记颜色","1) Pick colour","① 색 선택"],mModeS:["② 点选起点","2) Tap start","② 시작점 터치"],mModeT:["③ 点选目标","3) Tap target","③ 목표점 터치"],
 mHC:["请在画面中点一下贴纸，选取它的颜色。","Tap the marker in the picture to choose its colour.","화면에서 마커를 눌러 색을 선택하세요."],
 mHS:["请点击画面中动作的起点位置（绿圈 S）。可随时重新点击更改。","Tap where the movement starts (green ring S). Tap again any time to move it.","동작의 시작 위치를 터치하세요(녹색 원 S). 다시 터치해 옮길 수 있습니다."],
@@ -502,7 +511,7 @@ function renderWeek(){
  const wk=Date.now()-7*864e5,n=LOG.filter(e=>e.ts>=wk&&(e.type==='game'||e.type==='marker')).length;
  $('wSess').textContent=n;$('wGoal').value=GOAL;$('wBar').style.width=Math.min(100,100*n/GOAL)+'%';
  const a=lastOf('atr'),g=lastOf('game'),m=lastOf('marker');
- $('wAtr').textContent=a?a.deg+'°':'—';$('wGame').textContent=g?g.acc+'%':'—';$('wMk').textContent=m?m.acc+'%':'—';
+ $('wAtr').textContent=a?a.deg+'°':'—';$('wGame').textContent=g?g.acc+'%':'—';$('wMk').textContent=m?m.reps+' '+t('dReps'):'—';
 }
 $('wGoal').onchange=e=>{GOAL=Math.max(1,Math.min(21,+e.target.value||3));try{localStorage.setItem('cpv_goal',GOAL)}catch(x){}renderWeek()};
 
@@ -588,65 +597,65 @@ $('aSave').onclick=()=>{
  addLog({type:'atr',deg:+v.toFixed(1)});
 };
 
-// ---- marker tracking (colour centroid)
-const mc=$('mc'),mx=mc.getContext('2d'),mv=$('mv'),ms=document.createElement('canvas');ms.width=160;ms.height=120;
-const msx=ms.getContext('2d',{willReadFrequently:true});
-let mStream=null,mFace='user',mRaf=0,mCol=null,mPos=null,mSP=null,mTP=null,mSess=null,mSeen=0,mFx=0;
+// ---- marker exercise: tap-placed Start/Target circles + motion detection (no colour tracking)
+const mc=$('mc'),mx=mc.getContext('2d'),mv=$('mv'),ms=document.createElement('canvas');ms.width=64;ms.height=48;
+const msx=ms.getContext('2d',{willReadFrequently:true}),mmv=new Uint8Array(3072);
+let mStream=null,mFace='user',mRaf=0,mSP=null,mTP=null,mSess=null,mFx=0,mPrev=null,mAct={S:0,T:0},mMode='S',mUiT=0;
 async function mCamOn(){
  try{
   mTracks();mStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:mFace,width:640,height:480},audio:false});
-  mv.srcObject=mStream;await mv.play();$('mMsg').textContent='';cancelAnimationFrame(mRaf);mLoop();
+  mv.srcObject=mStream;await mv.play();$('mMsg').textContent='';mPrev=null;cancelAnimationFrame(mRaf);mLoop();
  }catch(e){$('mMsg').textContent=t('camErr')}
 }
 function mTracks(){if(mStream){mStream.getTracks().forEach(x=>x.stop());mStream=null}}
-function mOff(){if(mSess)mEnd();cancelAnimationFrame(mRaf);mTracks();mx.clearRect(0,0,640,480);mPos=null}
-function mProg(){const dx=mTP.x-mSP.x,dy=mTP.y-mSP.y;return((mPos.x-mSP.x)*dx+(mPos.y-mSP.y)*dy)/(dx*dx+dy*dy)}
+function mOff(){if(mSess)mEnd();cancelAnimationFrame(mRaf);mTracks();mx.clearRect(0,0,640,480);mPrev=null}
+function zoneAct(p,r){
+ const cx_=p.x/10,cy_=p.y/10,rr=r/10;let n=0,m=0;
+ for(let y=Math.max(0,Math.floor(cy_-rr));y<=Math.min(47,Math.ceil(cy_+rr));y++)for(let x=Math.max(0,Math.floor(cx_-rr));x<=Math.min(63,Math.ceil(cx_+rr));x++){if((x-cx_)*(x-cx_)+(y-cy_)*(y-cy_)<=rr*rr){m++;n+=mmv[y*64+x]}}
+ return m?n/m:0;
+}
 function mLoop(){
  mRaf=requestAnimationFrame(mLoop);
  if(!mStream||mv.readyState<2)return;
- const mir=mFace==='user',now=performance.now();
+ const mir=mFace==='user',now=performance.now(),R=+$('mSens').value;
  mx.save();if(mir){mx.translate(640,0);mx.scale(-1,1)}mx.drawImage(mv,0,0,640,480);mx.restore();
- msx.save();if(mir){msx.translate(160,0);msx.scale(-1,1)}msx.drawImage(mv,0,0,160,120);msx.restore();
- if(mCol){
-  const d=msx.getImageData(0,0,160,120).data,thr=20+(+$('mSens').value)*14,t2=thr*thr,win=!!mPos,wx=win?mPos.x/4:0,wy=win?mPos.y/4:0;let sxs=0,sys=0,n=0;
-  for(let i=0,p=0;i<d.length;i+=4,p++){const px_=p%160,py_=(p/160)|0;if(win&&(Math.abs(px_-wx)>20||Math.abs(py_-wy)>20))continue;const a=d[i]-mCol[0],b=d[i+1]-mCol[1],c=d[i+2]-mCol[2];if(a*a+b*b+c*c<t2){sxs+=px_;sys+=py_;n++}}
-  if(n>=14){const x=sxs/n*4,y=sys/n*4;mPos=mPos?{x:mPos.x*.65+x*.35,y:mPos.y*.65+y*.35}:{x,y};mSeen=now}else if(now-mSeen>800)mPos=null;
- }
+ msx.save();if(mir){msx.translate(64,0);msx.scale(-1,1)}msx.drawImage(mv,0,0,64,48);msx.restore();
+ const d=msx.getImageData(0,0,64,48).data,g=new Uint8Array(3072);
+ for(let i=0;i<3072;i++){const v=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;g[i]=v;mmv[i]=mPrev&&Math.abs(v-mPrev[i])>28?1:0}
+ mPrev=g;
+ const aS=mSP?zoneAct(mSP,R)>.2:false,aT=mTP?zoneAct(mTP,R)>.2:false;
+ mAct.S=aS?mAct.S+1:0;mAct.T=aT?mAct.T+1:0;
+ const zone=(p,col,label,on)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,R,0,7);mx.fillStyle=on?col+'aa':col+'44';mx.fill();mx.lineWidth=4;mx.strokeStyle=col;mx.stroke();mx.fillStyle='#fff';mx.font='bold 22px sans-serif';mx.textAlign='center';mx.textBaseline='middle';mx.fillText(label,p.x,p.y+1)};
  if(mSP&&mTP){mx.setLineDash([8,6]);mx.strokeStyle='rgba(255,255,255,.8)';mx.lineWidth=2;mx.beginPath();mx.moveTo(mSP.x,mSP.y);mx.lineTo(mTP.x,mTP.y);mx.stroke();mx.setLineDash([])}
- const ring=(p,c,l)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,16,0,7);mx.strokeStyle=c;mx.lineWidth=4;mx.stroke();mx.fillStyle=c;mx.font='bold 14px sans-serif';mx.textAlign='center';mx.fillText(l,p.x,p.y-22)};
- ring(mSP,'#5ccfb0','S');ring(mTP,'#ffd23f','T');
- if(mPos){mx.beginPath();mx.arc(mPos.x,mPos.y,10,0,7);mx.fillStyle='rgba(224,69,127,.85)';mx.fill();mx.strokeStyle='#fff';mx.lineWidth=2;mx.stroke()}
- if(mSess&&mPos&&mSP&&mTP){
-  const p=mProg();mSess.peak=Math.max(mSess.peak,p);if(p>.4)mSess.moved=true;
-  if(mSess.moved&&p<.25){const pk=mSess.peak,acc=pk<=1?pk:Math.max(0,2-pk);mSess.reps++;mSess.sum+=acc;if(acc>=.8)mSess.met++;mSess.moved=false;mSess.peak=0;mFx=now;mUi()}
+ zone(mSP,'#5ccfb0','S',aS);zone(mTP,'#ffc94d','T',aT);
+ if(mSess&&mSP&&mTP){
+  if(mAct.T>=2)mSess.reached=true;
+  if(mSess.reached&&mAct.S>=2&&now-mSess.last>600){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}
+  if(now-mUiT>400){mUiT=now;mUi()}
+  mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,0,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
+  mx.fillText(t('mReps')+' '+mSess.reps+(mSess.reached?'   → S':'   → T'),12,19);
  }
- if(mSess&&!mPos){mx.fillStyle='rgba(90,50,140,.75)';mx.fillRect(0,0,640,34);mx.fillStyle='#fff';mx.font='18px sans-serif';mx.textAlign='left';mx.fillText(t('mLost'),10,23)}
- if(now-mFx<500){mx.globalAlpha=1-(now-mFx)/500;mx.font='48px serif';mx.textAlign='center';mx.fillText('✨',320,240);mx.globalAlpha=1}
+ if(now-mFx<500){mx.globalAlpha=1-(now-mFx)/500;mx.font='48px serif';mx.textAlign='center';mx.textBaseline='middle';mx.fillText('✨',320,240);mx.globalAlpha=1}
 }
-function mUi(){const s=mSess||{reps:0,met:0,sum:0};$('mReps').textContent=s.reps;$('mMetV').textContent=s.met;$('mAccV').textContent=(s.reps?Math.round(100*s.sum/s.reps):0)+'%'}
-let mMode='C';
-function mHintUpd(){$('mHint').textContent=t({C:'mHC',S:'mHS',T:'mHT'}[mMode])}
+function mStats(s){const sec=Math.round((performance.now()-s.start)/1000);$('mReps').textContent=s.reps;$('mMetV').textContent=sec;$('mAccV').textContent=sec>=5?(s.reps*60/sec).toFixed(1):'0';return sec}
+function mUi(){if(mSess)mStats(mSess)}
+function mHintUpd(){$('mHint').textContent=t(mMode==='T'?'mHT':'mHS')}
 function mSetMode(m){mMode=m;document.querySelectorAll('[data-mm]').forEach(b=>b.classList.toggle('on',b.dataset.mm===m));mHintUpd()}
 document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>mSetMode(b.dataset.mm));
 mc.onclick=e=>{
  const r=mc.getBoundingClientRect(),X=(e.clientX-r.left)*640/r.width,Y=(e.clientY-r.top)*480/r.height;
- if(mMode==='S'){mSP={x:X,y:Y};mSetMode('T');return}
- if(mMode==='T'){mTP={x:X,y:Y};return}
- if(!mStream)return;
- const x=X/4|0,y=Y/4|0,d=msx.getImageData(Math.max(0,x-2),Math.max(0,y-2),5,5).data;let R=0,Gc=0,B=0,n=d.length/4;
- for(let i=0;i<d.length;i+=4){R+=d[i];Gc+=d[i+1];B+=d[i+2]}mCol=[R/n,Gc/n,B/n];mPos=null;mSetMode('S');
+ if(mMode==='T'){mTP={x:X,y:Y}}else{mSP={x:X,y:Y};mSetMode('T')}
 };
 $('mCam').onclick=()=>{if(!mStream)mCamOn()};
 $('mSw').onclick=()=>{mFace=mFace==='user'?'environment':'user';if(mStream)mCamOn()};
 $('mOff').onclick=mOff;
 $('mGo').onclick=()=>{
- if(!mStream||!mCol||!mSP||!mTP||Math.hypot(mTP.x-mSP.x,mTP.y-mSP.y)<40){$('mMsg').textContent=t('mNeed');return}
- $('mMsg').textContent='';mSess={reps:0,met:0,sum:0,peak:0,moved:false};mUi();
+ if(!mStream||!mSP||!mTP||Math.hypot(mTP.x-mSP.x,mTP.y-mSP.y)<2*(+$('mSens').value)+10){$('mMsg').textContent=t('mNeed');return}
+ $('mMsg').textContent='';mSess={reps:0,reached:false,last:0,start:performance.now()};mAct={S:0,T:0};mUi();
 };
 function mEnd(){
- const s=mSess;mSess=null;
- if(s&&s.reps>0)addLog({type:'marker',ex:+$('mEx').value,reps:s.reps,met:s.met,acc:Math.round(100*s.sum/s.reps)});
- if(s){$('mReps').textContent=s.reps;$('mMetV').textContent=s.met;$('mAccV').textContent=(s.reps?Math.round(100*s.sum/s.reps):0)+'%'}
+ const s=mSess;mSess=null;if(!s)return;
+ const sec=mStats(s);if(s.reps>0)addLog({type:'marker',ex:+$('mEx').value,reps:s.reps,sec});
 }
 $('mEnd').onclick=mEnd;
 $('mSens').oninput=()=>{$('vSens').textContent=$('mSens').value};$('vSens').textContent=$('mSens').value;
@@ -670,7 +679,7 @@ function descr(e){
   case'atr':return e.deg+'°';
   case'photo':return t('rSh')+' '+e.sh+'° · '+t('rWa')+' '+e.wa+'° · '+t('rHi')+' '+e.hi+'° · '+t('rTr')+' '+e.tr+'°';
   case'risk':return e.n+'/8 · '+t(['qLow','qMid','qHigh'][e.lv]);
-  case'marker':return t(['mE1','mE2','mE3','mE4'][e.ex]||'mE4')+' · '+e.reps+' '+t('dReps')+', '+e.met+' '+t('dMet')+', '+e.acc+'%';
+  case'marker':return t(['mE1','mE2','mE3','mE4'][e.ex]||'mE4')+' · '+e.reps+' '+t('dReps')+(e.sec?', '+e.sec+' s':'');
  }
  return'';
 }
@@ -678,7 +687,7 @@ const TYN={game:'tyGame',atr:'tyAtr',photo:'tyPhoto',risk:'tyRisk',marker:'tyMk'
 function renderLog(){
  chart($('ch1'),LOG.filter(e=>e.type==='atr').map(e=>({ts:e.ts,v:e.deg})),7,'°');
  chart($('ch2'),LOG.filter(e=>e.type==='game').map(e=>({ts:e.ts,v:e.acc})),0,'%');
- chart($('ch3'),LOG.filter(e=>e.type==='marker').map(e=>({ts:e.ts,v:e.acc})),0,'%');
+ chart($('ch3'),LOG.filter(e=>e.type==='marker').map(e=>({ts:e.ts,v:e.reps})),0,'n');
  const rows=LOG.slice().reverse().slice(0,60);
  $('lList').innerHTML=rows.length?'<table class="tbl">'+rows.map(e=>'<tr><td>'+fmtD(e.ts)+'</td><td><span class="tag">'+t(TYN[e.type])+'</span>'+descr(e).replace(/</g,'&lt;')+'</td></tr>').join('')+'</table>':'<p class="mu">'+t('lEmpty')+'</p>';
 }
@@ -691,7 +700,7 @@ $('lCsv').onclick=()=>{
   else if(e.type==='atr')rows.push([d,'forward_bend','ATR_deg',e.deg,'']);
   else if(e.type==='photo')rows.push([d,'back_photo','shoulder_tilt_deg',e.sh,'waist='+e.wa+';hip='+e.hi+';trunk_shift='+e.tr]);
   else if(e.type==='risk')rows.push([d,'checklist','items_ticked',e.n,'level='+e.lv]);
-  else if(e.type==='marker')rows.push([d,'marker','reach_pct',e.acc,'exercise='+e.ex+';reps='+e.reps+';on_target='+e.met]);
+  else if(e.type==='marker')rows.push([d,'marker','reps',e.reps,'exercise='+e.ex+';sec='+(e.sec||'')]);
  }
  const blob=new Blob(['﻿'+rows.map(r=>r.map(csvEsc).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=u;a.download='cp-rehab-records.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
@@ -705,7 +714,7 @@ function afterApply(){
  if(qLast){const r=$('qRes');r.textContent=t('qScore').replace('{n}',qLast.n)+' '+t(['qLow','qMid','qHigh'][qLast.lv])}
  if($('log').classList.contains('on'))renderLog();
 }
-subShow('q');mSetMode('C');
+subShow('q');mSetMode('S');
 
 apply();show('home');
 </script></body></html>
