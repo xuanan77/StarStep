@@ -1,0 +1,703 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CP VR Rehab · 脑瘫 VR 康复 · 뇌성마비 VR 재활</title>
+<style>
+:root{--bg:#fff8ee;--card:#fff;--tx:#3a2f4a;--mu:#76698a;--ac:#e0457f;--lk:#c2306b;--bd:#f3e2d3;--ok:#18a075;--g1:#e0457f;--g2:#f0663f;--btx:#fff;--dot:rgba(255,170,120,.28);--c1:#e3f8ef;--c2:#fff2d2;--c3:#e6efff;--h1:#ffd3e4;--h2:#fff0b8;--h3:#cdeeff;--a2:#5ccfb0;--a3:#ffc94d;--a4:#7cb7ff;--a5:#b79cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1730;--card:#2a2143;--tx:#f6efff;--mu:#bcaed4;--ac:#ff8fb5;--lk:#ffa8c8;--bd:#40346a;--ok:#5fdcae;--g1:#ff8fb5;--g2:#ffb38a;--btx:#2a0f1c;--dot:rgba(183,156,255,.14);--c1:#24433b;--c2:#4a3e1f;--c3:#263a66;--h1:#4b2b66;--h2:#3a3566;--h3:#274a73}}
+:root[data-theme="dark"]{--bg:#1d1730;--card:#2a2143;--tx:#f6efff;--mu:#bcaed4;--ac:#ff8fb5;--lk:#ffa8c8;--bd:#40346a;--ok:#5fdcae;--g1:#ff8fb5;--g2:#ffb38a;--btx:#2a0f1c;--dot:rgba(183,156,255,.14);--c1:#24433b;--c2:#4a3e1f;--c3:#263a66;--h1:#4b2b66;--h2:#3a3566;--h3:#274a73}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 2.5px,transparent 2.5px);background-size:30px 30px;color:var(--tx);font:16px/1.65 "Fredoka","Nunito","Hiragino Maru Gothic ProN","PingFang SC","Microsoft YaHei","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg span{position:absolute;font-size:30px;opacity:.55;animation:fl 9s ease-in-out infinite}
+.bg span:nth-child(1){left:4%;top:30%}.bg span:nth-child(2){right:5%;top:45%;animation-delay:-3s}.bg span:nth-child(3){left:8%;top:72%;animation-delay:-5s}
+.bg span:nth-child(4){right:9%;top:80%;animation-delay:-2s}.bg span:nth-child(5){left:46%;top:92%;animation-delay:-6s}.bg span:nth-child(6){right:30%;top:22%;animation-delay:-4s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.bg span{animation:none}}
+.hero{position:relative;overflow:hidden;z-index:1;background:linear-gradient(120deg,var(--h1),var(--h2) 55%,var(--h3));border-radius:0 0 32px 32px;padding:20px 16px 30px;box-shadow:0 6px 0 var(--bd)}
+.hin{position:relative;z-index:2;max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.art{position:absolute;right:2px;bottom:0;width:min(46%,320px);height:auto;z-index:1;opacity:.95}
+@media(max-width:560px){.art{width:44%;opacity:.6}}
+h1{font-size:1.55rem;line-height:1.3;margin:0;max-width:20em}h2{font-size:1.15rem;margin:0 0 10px}
+.sub{margin:6px 0 0;font-size:.92rem;max-width:26em}
+select,input[type=text]{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:7px 10px;max-width:100%}
+#lang{border-color:var(--a5);font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;padding-top:10px}
+nav div{max-width:900px;margin:0 auto;display:flex;gap:8px;padding:6px 12px;overflow-x:auto}
+nav button{flex:none;font:inherit;font-weight:600;border:2px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--bd)}
+nav button.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--btx);border-color:transparent}
+[data-tab=home]::before{content:"🏠 "}[data-tab=design]::before{content:"🎨 "}[data-tab=play]::before{content:"📷 "}[data-tab=app]::before{content:"🚀 "}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:12px 12px 48px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:2px solid var(--bd);border-top:7px solid var(--a2);border-radius:22px;padding:14px 18px 10px;margin-bottom:16px;box-shadow:0 6px 0 var(--bd)}
+section .card:nth-child(2n){border-top-color:var(--a3)}section .card:nth-child(3n){border-top-color:var(--a4)}section .card:nth-child(4n){border-top-color:var(--a5)}
+.card p{margin:8px 0}
+#home .card:nth-child(1) h2::before{content:"🌈 "}#home .card:nth-child(2) h2::before{content:"✨ "}#plan h2::before{content:"🎯 "}#res h2::before{content:"🏆 "}#app h2::before{content:"🚀 "}
+#home .card:nth-child(1) p:nth-of-type(-n+3){border-radius:16px;padding:8px 12px}
+#home .card:nth-child(1) p:nth-of-type(1){background:var(--c1)}#home .card:nth-child(1) p:nth-of-type(2){background:var(--c2)}#home .card:nth-child(1) p:nth-of-type(3){background:var(--c3)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-size:.9rem;color:var(--mu);margin-bottom:12px;font-weight:600}
+label select,label input[type=text],label input[type=range]{display:block;width:100%;margin-top:5px}
+input[type=range],input[type=checkbox]{accent-color:var(--ac)}
+.chk{display:flex;gap:8px;align-items:center;color:var(--tx)}
+.chk input{width:20px;height:20px}
+.btn{font:inherit;font-weight:600;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--btx);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;margin:0 8px 10px 0;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.alt{background:var(--card);color:var(--lk);border:2px solid var(--ac);box-shadow:0 4px 0 var(--bd)}
+.btn:disabled{opacity:.45;cursor:default}
+.mu{color:var(--mu);font-size:.85rem}
+a{color:var(--lk)}
+.stage{position:relative;width:100%;max-width:640px;margin:0 auto 8px;aspect-ratio:4/3;background:#000;border-radius:26px;overflow:hidden;border:6px solid var(--a3);box-shadow:0 0 0 4px var(--a5),0 8px 0 4px var(--bd)}
+.stage canvas{width:100%;height:100%;display:block}
+video.hid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#pv{width:100%;max-width:640px;border-radius:18px;margin-top:8px;display:none}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.stats div{flex:1;min-width:90px;text-align:center;border-radius:16px;padding:8px 6px;background:var(--c1)}
+.stats div:nth-child(2){background:var(--c2)}.stats div:nth-child(3){background:var(--c3)}.stats div:nth-child(4){background:var(--h1)}
+.stats b{font-size:1.5rem;display:block;color:var(--lk)}
+ol{padding-left:0;list-style:none;counter-reset:s}
+li{counter-increment:s;margin-bottom:10px;padding:8px 12px 8px 46px;position:relative;border-radius:16px;background:var(--c1)}
+li:nth-child(2n){background:var(--c2)}li:nth-child(3n){background:var(--c3)}
+li::before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--btx);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+input[type=number]{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:7px 10px;max-width:100%}
+label input[type=number]{display:block;width:100%;margin-top:5px}
+[data-tab=spine]::before{content:"🧍 "}[data-tab=marker]::before{content:"🎯 "}[data-tab=log]::before{content:"📈 "}
+nav div{scrollbar-width:thin}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.subtabs button{font:inherit;font-weight:600;border:2px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 14px;border-radius:999px;cursor:pointer}
+.subtabs button.on{background:var(--a2);color:#073b2e;border-color:transparent}
+.spn{display:none}.spn.on{display:block}
+.q{padding:10px 12px;border-radius:14px;background:var(--c1);margin:6px 0;cursor:pointer}
+.q:nth-child(2n){background:var(--c3)}
+.q span{flex:1;color:var(--tx)}
+.res{border-radius:16px;padding:10px 14px;margin:10px 0;background:var(--c2);font-weight:600}
+.res.lv0{background:var(--c1)}.res.lv1{background:var(--c2)}.res.lv2{background:var(--h1)}
+.cvw{max-width:480px;margin:6px auto}
+.cvw canvas{width:100%;height:auto;display:block;border-radius:16px;border:3px solid var(--a3);background:var(--c3);touch-action:manipulation}
+.mstage{position:relative;width:100%;max-width:640px;margin:0 auto 8px;aspect-ratio:4/3;background:#000;border-radius:26px;overflow:hidden;border:6px solid var(--a4);box-shadow:0 0 0 4px var(--a5),0 8px 0 4px var(--bd)}
+.mstage canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.live{font-size:2rem;font-weight:700;color:var(--lk);margin:4px 0}
+.bar{height:14px;border-radius:99px;background:var(--bd);overflow:hidden;margin:8px 0 12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a2),var(--a3));border-radius:99px;transition:width .4s}
+.chartc{margin:10px 0}.chartc h3{font-size:.95rem;margin:0 0 4px}
+.chartc canvas{width:100%;height:auto;display:block;border-radius:12px;background:var(--c3)}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl td,.tbl th{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl td:first-child{white-space:nowrap;color:var(--mu)}
+.tag{display:inline-block;border-radius:99px;padding:0 9px;font-size:.78rem;background:var(--c2);margin-right:6px}
+@media print{
+ nav,.bg,.hero,.btn,.subtabs,#lang{display:none!important}
+ body{background:#fff;color:#000}
+ section{display:none!important}section#log{display:block!important}
+ .card{box-shadow:none;border:1px solid #999;break-inside:avoid}
+}
+</style></head><body>
+<div class="bg" aria-hidden="true"><span>🎈</span><span>⭐</span><span>☁️</span><span>🦋</span><span>🌈</span><span>🐥</span></div>
+<header class="hero"><div class="hin">
+ <div><h1 data-i="title"></h1><p class="sub" data-i="sub"></p></div>
+ <select id="lang" aria-label="Language"><option value="0">中文</option><option value="1">English</option><option value="2">한국어</option></select>
+</div>
+<svg class="art" viewBox="0 0 320 170" aria-hidden="true">
+ <g fill="#fff" opacity=".92"><ellipse cx="60" cy="150" rx="46" ry="16"/><ellipse cx="92" cy="140" rx="32" ry="18"/><ellipse cx="258" cy="156" rx="50" ry="15"/><ellipse cx="290" cy="144" rx="28" ry="15"/></g>
+ <g fill="#ffc94d"><polygon transform="translate(38,40) scale(1.2)" points="0,-12 3.5,-4 12,-3.5 5.5,2 7.5,10.5 0,6 -7.5,10.5 -5.5,2 -12,-3.5 -3.5,-4"/><polygon transform="translate(300,28)" points="0,-12 3.5,-4 12,-3.5 5.5,2 7.5,10.5 0,6 -7.5,10.5 -5.5,2 -12,-3.5 -3.5,-4"/><polygon transform="translate(205,22) scale(.7)" points="0,-12 3.5,-4 12,-3.5 5.5,2 7.5,10.5 0,6 -7.5,10.5 -5.5,2 -12,-3.5 -3.5,-4"/></g>
+ <g stroke="#b79cff" stroke-width="2" fill="none"><path d="M120 98q-6 30 4 62"/><path d="M185 82q6 30-2 70"/><path d="M243 100q-4 24 2 52"/></g>
+ <ellipse cx="120" cy="66" rx="27" ry="33" fill="#ff7aa8"/><path d="M115 98l5 7 5-7z" fill="#ff7aa8"/><ellipse cx="109" cy="52" rx="6" ry="9" fill="#fff" opacity=".5"/>
+ <circle cx="112" cy="70" r="2.6" fill="#3a2f4a"/><circle cx="128" cy="70" r="2.6" fill="#3a2f4a"/><path d="M113 78q7 7 14 0" stroke="#3a2f4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ <ellipse cx="185" cy="50" rx="24" ry="30" fill="#5ccfb0"/><path d="M180 80l5 7 5-7z" fill="#5ccfb0"/><ellipse cx="176" cy="38" rx="5" ry="8" fill="#fff" opacity=".5"/>
+ <circle cx="178" cy="54" r="2.4" fill="#3a2f4a"/><circle cx="192" cy="54" r="2.4" fill="#3a2f4a"/><path d="M179 61q6 6 12 0" stroke="#3a2f4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <ellipse cx="243" cy="76" rx="20" ry="25" fill="#ffc94d"/><path d="M239 100l4 6 4-6z" fill="#ffc94d"/><ellipse cx="236" cy="66" rx="4" ry="7" fill="#fff" opacity=".55"/>
+ <circle cx="237" cy="79" r="2" fill="#3a2f4a"/><circle cx="249" cy="79" r="2" fill="#3a2f4a"/><path d="M238 85q5 5 10 0" stroke="#3a2f4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+</header>
+<nav><div id="tabs">
+ <button data-tab="home" data-i="nHome"></button><button data-tab="design" data-i="nDesign"></button>
+ <button data-tab="play" data-i="nPlay"></button><button data-tab="marker" data-i="nMarker"></button><button data-tab="spine" data-i="nSpine"></button><button data-tab="log" data-i="nLog"></button><button data-tab="app" data-i="nApp"></button>
+</div></nav>
+<main>
+<section id="home">
+ <div class="card"><h2 data-i="evT"></h2>
+  <p data-i="ev1"></p><p data-i="ev2"></p><p data-i="ev3"></p>
+  <p class="mu"><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1483370/pdf" target="_blank" rel="noopener">Frontiers in Psychology 2025</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10875340" target="_blank" rel="noopener">PMC10875340</a> · <a href="https://turkarchpediatr.org/index.php/pub/article/view/1907" target="_blank" rel="noopener">Turk Arch Pediatr</a></p></div>
+ <div class="card"><h2 data-i="howT"></h2><p data-i="how"></p></div>
+  <div class="card"><h2 data-i="toolsT"></h2>
+  <button class="btn" data-go="design" data-i="nDesign"></button><button class="btn" data-go="play" data-i="nPlay"></button><button class="btn" data-go="marker" data-i="nMarker"></button><button class="btn alt" data-go="spine" data-i="nSpine"></button><button class="btn alt" data-go="log" data-i="nLog"></button></div>
+ <div class="card" id="weekCard"><h2 data-i="weekT"></h2>
+  <div class="stats"><div><b id="wSess">0</b><span data-i="wkSess"></span></div><div><b id="wAtr">—</b><span data-i="wkAtr"></span></div><div><b id="wGame">—</b><span data-i="wkGame"></span></div><div><b id="wMk">—</b><span data-i="wkMk"></span></div></div>
+  <div class="bar"><i id="wBar"></i></div>
+  <label><span data-i="wkGoal"></span><input type="number" id="wGoal" min="1" max="21" value="3"></label>
+ </div>
+ <p class="mu" data-i="disc"></p>
+</section>
+
+<section id="design">
+ <div class="card"><div class="row">
+  <div>
+   <label><span data-i="dName"></span><input type="text" id="fName" maxlength="40"></label>
+   <label><span data-i="dGoal"></span><select id="fGoal"><option value="0" data-i="g1"></option><option value="1" data-i="g2"></option><option value="2" data-i="g3"></option></select></label>
+   <label><span data-i="dTheme"></span><select id="fTheme"><option value="0" data-i="th1"></option><option value="1" data-i="th2"></option><option value="2" data-i="th3"></option></select></label>
+   <label><span data-i="dSide"></span><select id="fSide"><option value="0" data-i="s1"></option><option value="1" data-i="s2"></option><option value="2" data-i="s3"></option></select></label>
+  </div>
+  <div>
+   <label><span data-i="dDiff"></span> <b id="vDiff"></b><input type="range" id="fDiff" min="1" max="5" step="1"></label>
+   <label><span data-i="dSize"></span> <b id="vSize"></b><input type="range" id="fSize" min="30" max="80" step="5"></label>
+   <label><span data-i="dTime"></span><select id="fTime"><option>30</option><option>60</option><option>90</option><option>120</option></select></label>
+   <label class="chk"><input type="checkbox" id="fAdapt"><span data-i="dAdapt"></span></label>
+  </div></div>
+  <button class="btn" id="bGen" data-i="dGen"></button>
+ </div>
+ <div class="card" id="plan" style="display:none"><h2 data-i="planT"></h2><p id="planName"></p><p id="planLine" class="mu"></p><p id="planTip"></p>
+  <button class="btn" data-go="play" data-i="dGo"></button></div>
+</section>
+
+<section id="play">
+ <div class="card">
+  <p data-i="hint"></p>
+  <div class="stage"><canvas id="cv" width="640" height="480"></canvas><video id="vid" class="hid" playsinline muted></video></div>
+  <p class="mu" id="camMsg"></p>
+  <button class="btn" id="bCam" data-i="bCam"></button>
+  <button class="btn" id="bPlay" data-i="bPlay" disabled></button>
+  <label class="chk"><input type="checkbox" id="fRec" checked><span data-i="chkRec"></span></label>
+  <p class="mu" data-i="priv"></p>
+ </div>
+ <div class="card"><h2 data-i="sfT"></h2><ol><li data-i="sf1"></li><li data-i="sf2"></li><li data-i="sf3"></li></ol></div>
+ <div class="card" id="res" style="display:none"><h2 data-i="resT"></h2>
+  <div class="stats"><div><b id="rHit">0</b><span data-i="hitL"></span></div><div><b id="rMiss">0</b><span data-i="missL"></span></div><div><b id="rAcc">0%</b><span data-i="accL"></span></div><div><b id="rLvl">0</b><span data-i="lvlL"></span></div></div>
+  <video id="pv" controls playsinline></video>
+  <p class="mu" id="recMsg"></p>
+  <button class="btn alt" id="bSave" data-i="saveV" style="display:none"></button>
+ </div>
+</section>
+
+<section id="spine">
+ <div class="card"><h2 data-i="spT"></h2><p class="mu" data-i="spNote"></p>
+  <div class="subtabs"><button data-sub="q" data-i="stQ"></button><button data-sub="p" data-i="stP"></button><button data-sub="a" data-i="stA"></button><button data-sub="g" data-i="stG"></button></div></div>
+
+ <div class="card spn" id="sub-q"><h2 data-i="qT"></h2><p data-i="qIntro"></p>
+  <label class="chk q"><input type="checkbox" data-q="1"><span data-i="q1"></span></label>
+  <label class="chk q"><input type="checkbox" data-q="2"><span data-i="q2"></span></label>
+  <label class="chk q"><input type="checkbox" data-q="3"><span data-i="q3"></span></label>
+  <label class="chk q"><input type="checkbox" data-q="4"><span data-i="q4"></span></label>
+  <label class="chk q"><input type="checkbox" data-q="5"><span data-i="q5"></span></label>
+  <label class="chk q"><input type="checkbox" data-q="6"><span data-i="q6"></span></label>
+  <label class="chk q"><input type="checkbox" data-q="7"><span data-i="q7"></span></label>
+  <label class="chk q"><input type="checkbox" data-q="8"><span data-i="q8"></span></label>
+  <button class="btn" id="qCalc" data-i="qCalc"></button>
+  <div class="res" id="qRes" style="display:none"></div>
+  <p class="mu" data-i="qNote"></p></div>
+
+ <div class="card spn" id="sub-p"><h2 data-i="pT"></h2><p data-i="pTip"></p>
+  <input type="file" id="pFile" accept="image/*" hidden>
+  <button class="btn" id="pPick" data-i="pPick"></button><button class="btn alt" id="pUndo" data-i="pUndo"></button><button class="btn alt" id="pReset" data-i="pReset"></button>
+  <p id="pHint" class="mu"></p>
+  <div class="cvw"><canvas id="pc" width="480" height="360"></canvas></div>
+  <div id="pOut" style="display:none"><h2 data-i="pRes"></h2><table class="tbl" id="pTbl"></table>
+   <p class="mu" data-i="pFlag"></p><button class="btn" id="pSave" data-i="pSave"></button><span class="mu" id="pMsg"></span></div></div>
+
+ <div class="card spn" id="sub-a"><h2 data-i="aT"></h2>
+  <ol><li data-i="aS1"></li><li data-i="aS2"></li><li data-i="aS3"></li></ol>
+  <label><span data-i="aOri"></span><select id="aOri"><option value="0" data-i="aO1"></option><option value="1" data-i="aO2"></option></select></label>
+  <button class="btn" id="aOn" data-i="aOn"></button><button class="btn alt" id="aZero" data-i="aZero"></button>
+  <p class="mu" data-i="aLive"></p><div class="live" id="aLiveV">—</div>
+  <button class="btn alt" id="aCap" data-i="aCap"></button>
+  <label><span data-i="aMan"></span><input type="number" id="aMan" min="0" max="40" step="0.1" inputmode="decimal"></label>
+  <button class="btn" id="aSave" data-i="aSave"></button>
+  <div class="res" id="aRes" style="display:none"></div><p class="mu" id="aMsg"></p></div>
+
+ <div class="card spn" id="sub-g"><h2 data-i="gT"></h2>
+  <ol><li data-i="g1"></li><li data-i="g2"></li><li data-i="g3"></li><li data-i="g4"></li><li data-i="g5"></li></ol></div>
+</section>
+
+<section id="marker">
+ <div class="card"><h2 data-i="mT"></h2><p data-i="mIntro"></p>
+  <label><span data-i="mEx"></span><select id="mEx"><option value="0" data-i="mE1"></option><option value="1" data-i="mE2"></option><option value="2" data-i="mE3"></option><option value="3" data-i="mE4"></option></select></label>
+  <div class="mstage"><canvas id="mc" width="640" height="480"></canvas><video id="mv" class="hid" playsinline muted></video></div>
+  <p class="mu" id="mMsg"></p><p class="mu" data-i="mPick"></p>
+  <button class="btn" id="mCam" data-i="mCam"></button><button class="btn alt" id="mSw" data-i="mSw"></button><button class="btn alt" id="mOff" data-i="mOff"></button>
+  <label><span data-i="mSens"></span> <b id="vSens"></b><input type="range" id="mSens" min="1" max="10" step="1" value="4"></label>
+  <button class="btn alt" id="mSetS" data-i="mStart"></button><button class="btn alt" id="mSetT" data-i="mTarget"></button>
+  <button class="btn" id="mGo" data-i="mGo"></button><button class="btn alt" id="mEnd" data-i="mEnd"></button>
+  <div class="stats"><div><b id="mReps">0</b><span data-i="mReps"></span></div><div><b id="mMetV">0</b><span data-i="mMet"></span></div><div><b id="mAccV">0%</b><span data-i="mAcc"></span></div></div>
+  <p class="mu" data-i="mRule"></p><p class="mu" data-i="priv"></p></div>
+</section>
+
+<section id="log">
+ <div class="card"><h2 data-i="lT"></h2><p class="mu" data-i="lTip"></p>
+  <div class="chartc"><h3 data-i="lCh1"></h3><canvas id="ch1" width="600" height="200"></canvas></div>
+  <div class="chartc"><h3 data-i="lCh2"></h3><canvas id="ch2" width="600" height="200"></canvas></div>
+  <div class="chartc"><h3 data-i="lCh3"></h3><canvas id="ch3" width="600" height="200"></canvas></div></div>
+ <div class="card"><h2 data-i="lHist"></h2><div id="lList" style="overflow-x:auto"></div>
+  <button class="btn" id="lCsv" data-i="lCsv"></button><button class="btn alt" id="lPrint" data-i="lPrint"></button><button class="btn alt" id="lClear" data-i="lClear"></button></div>
+</section>
+
+<section id="app">
+ <div class="card"><h2 data-i="appT"></h2>
+  <ol><li data-i="a1"></li><li data-i="a2"></li><li data-i="a3"></li><li data-i="a4"></li><li data-i="a5"></li></ol>
+  <p class="mu" data-i="appNote"></p></div>
+</section>
+</main>
+
+<script>
+const S={
+title:["脑瘫儿童 VR/体感游戏康复","VR & Motion-Game Rehab for Cerebral Palsy","뇌성마비 아동 VR·모션게임 재활"],
+sub:["基于证据的科普与互动工具：设计游戏，用摄像头体验动作追踪","Evidence-based explainer and tools: design a game, try camera motion tracking","근거 기반 안내와 도구: 게임을 설계하고 카메라 동작 추적을 체험"],
+nHome:["首页","Home","홈"],nDesign:["设计游戏","Design a game","게임 설계"],nPlay:["摄像头游戏","Camera game","카메라 게임"],nApp:["应用化路线","Go to app","앱 확장"],
+evT:["证据概览","Evidence at a glance","근거 요약"],
+ev1:["2025 年荟萃分析（19 项研究、850 名脑瘫儿童）：VR 运动游戏可提高大运动与精细运动技能。","2025 meta-analysis (19 studies, 850 children with CP): VR motor games improved gross and fine motor skills.","2025년 메타분석(19개 연구, 뇌성마비 아동 850명): VR 모션게임이 대근육·소근육 기능을 향상."],
+ev2:["证据并不一致：另一项荟萃分析认为 VR 改善平衡与运动功能，但对上肢功能无效。","Evidence is mixed: another meta-analysis found benefits for balance and motor function but not upper-limb function.","근거는 일관되지 않음: 다른 메타분석은 균형·운동기능은 개선되나 상지 기능에는 효과가 없다고 보고."],
+ev3:["多数综述认为 VR 更适合作为常规康复的补充，而不是替代。","Most reviews see VR as a complement to, not a replacement for, conventional rehabilitation.","대부분의 문헌은 VR을 기존 재활의 대체가 아닌 보완 수단으로 봄."],
+howT:["这个网站能做什么","What this site does","이 사이트에서 할 수 있는 것"],
+how:["① 设计一个动作游戏（目标、难度、自适应）；② 打开摄像头，用手或身体“碰”目标；③ 录制训练视频并保存。摄像头画面只在本机处理。","1) Design a motion game (goal, difficulty, adaptivity); 2) open the camera and touch targets with your hand or body; 3) record and save the session. Video is processed on your device only.","① 모션 게임 설계(목표, 난이도, 적응형) ② 카메라를 켜고 손이나 몸으로 목표 터치 ③ 세션 녹화·저장. 영상은 기기에서만 처리됩니다."],
+disc:["本站用于课程学习与科普，不构成医疗建议；儿童康复请遵医嘱。","For education only, not medical advice. Follow your clinician's guidance for children.","교육용이며 의료 조언이 아닙니다. 아동 재활은 의료진의 지침을 따르세요."],
+dName:["游戏名称","Game name","게임 이름"],dGoal:["训练目标","Training goal","훈련 목표"],
+g1:["平衡与重心转移","Balance / weight shift","균형·체중 이동"],g2:["上肢够取","Upper-limb reaching","상지 뻗기"],g3:["大运动（全身）","Gross motor (whole body)","대근육(전신)"],
+dTheme:["主题","Theme","테마"],th1:["气球","Balloons","풍선"],th2:["星星","Stars","별"],th3:["水果","Fruit","과일"],
+dSide:["目标出现区域","Target zone","목표 영역"],s1:["全屏","Both sides","양쪽"],s2:["左半屏","Left half","왼쪽"],s3:["右半屏","Right half","오른쪽"],
+dDiff:["难度（1 易 – 5 难）","Difficulty (1 easy – 5 hard)","난이도(1 쉬움 – 5 어려움)"],dSize:["目标大小","Target size","목표 크기"],dTime:["时长（秒）","Duration (s)","시간(초)"],
+dAdapt:["自适应难度：命中率高则升级，低则降级","Adaptive: level up on high hit rate, down on low","적응형: 적중률이 높으면 상향, 낮으면 하향"],
+dGen:["生成设计方案","Generate design plan","설계안 생성"],dGo:["去试玩","Try it","플레이하기"],planT:["设计方案","Design plan","설계안"],
+yes:["是","Yes","예"],no:["否","No","아니오"],
+pl:["难度 {d}/5 · 目标大小 {s} · {t} 秒 · 自适应：{a}","Difficulty {d}/5 · size {s} · {t}s · adaptive: {a}","난이도 {d}/5 · 크기 {s} · {t}초 · 적응형: {a}"],
+tip0:["让目标交替出现在两侧，鼓励重心转移；请在治疗师指导下坐位或站位进行。","Targets on both sides prompt weight shift; use seated or standing as advised by a therapist.","좌우에 목표를 두어 체중 이동을 유도하고, 치료사 지침에 따라 앉거나 서서 진행."],
+tip1:["把目标放在较弱一侧，练习够取与伸手；留意代偿动作。","Place targets on the weaker side to practise reaching; watch for compensatory movements.","약한 쪽에 목표를 두어 뻗기를 연습하고 보상 동작에 주의."],
+tip2:["使用较大的目标和较长停留时间，鼓励全身移动；留出安全空间。","Use larger targets and longer dwell time to encourage whole-body movement; keep the space safe.","큰 목표와 긴 유지 시간으로 전신 움직임을 유도하고 안전한 공간을 확보."],
+hint:["站在摄像头前，用手或身体“碰”目标即可得分。","Stand in front of the camera and touch targets with your hand or body to score.","카메라 앞에서 손이나 몸으로 목표를 터치하면 점수를 얻습니다."],
+bCam:["开启摄像头","Start camera","카메라 켜기"],bPlay:["开始游戏","Start game","게임 시작"],chkRec:["同时录制训练视频","Record the session","세션 녹화"],
+priv:["画面只在你的设备上处理，不会上传。儿童使用请有成人陪同。","Video stays on your device and is never uploaded. Children need adult supervision.","영상은 기기에서만 처리되며 업로드되지 않습니다. 아동은 성인 동반이 필요합니다."],
+camErr:["无法打开摄像头：请允许权限，或在浏览器/应用中直接打开本页。","Cannot open the camera: allow permission or open this page directly in your browser/app.","카메라를 열 수 없습니다. 권한을 허용하거나 브라우저/앱에서 직접 여세요."],
+resT:["训练结果","Session result","훈련 결과"],hitL:["命中","Hits","적중"],missL:["错过","Misses","놓침"],accL:["命中率","Accuracy","적중률"],lvlL:["最终等级","Final level","최종 레벨"],tL:["剩余","Left","남은"],
+saveV:["保存视频","Save video","영상 저장"],noRec:["此浏览器不支持录制，仅显示成绩。","Recording is not supported in this browser; showing scores only.","이 브라우저는 녹화를 지원하지 않아 점수만 표시합니다."],saveErr:["未能保存（已取消或此处不支持）。","Could not save (cancelled or unsupported here).","저장하지 못했습니다(취소 또는 미지원)."],
+appT:["从网站到应用：分发路线","From website to app: distribution roadmap","웹사이트에서 앱으로: 배포 로드맵"],
+a1:["第一步 PWA：把本站做成可安装的网页应用，Android（含小米、华为浏览器）、iOS/iPadOS、Windows、macOS 都可“添加到主屏幕/安装”。","Step 1 – PWA: make the site installable; 'Add to Home Screen/Install' on Android (incl. Xiaomi and Huawei browsers), iOS/iPadOS, Windows and macOS.","1단계 PWA: 설치 가능한 웹앱으로 만들어 Android(샤오미·화웨이 브라우저 포함), iOS/iPadOS, Windows, macOS에서 홈 화면 추가/설치."],
+a2:["第二步：用 Capacitor 或 TWA 打包 Android 安装包，上架 Google Play、小米应用商店与华为应用市场（避免依赖仅 Google 的服务）。","Step 2 – Package Android with Capacitor/TWA for Google Play, Xiaomi GetApps and Huawei AppGallery (avoid Google-only services).","2단계: Capacitor/TWA로 Android를 패키징해 Google Play, 샤오미 GetApps, 화웨이 AppGallery에 배포(구글 전용 서비스 회피)."],
+a3:["第三步：同一套代码用 Capacitor 打包 iOS/iPadOS，上架 App Store。","Step 3 – Package iOS/iPadOS from the same code for the App Store.","3단계: 동일한 코드로 iOS/iPadOS를 패키징해 App Store에 배포."],
+a4:["第四步：新款华为 HarmonyOS NEXT 设备不再运行安卓安装包，需另做 HarmonyOS 原生版本（请以华为最新政策为准）。","Step 4 – Newer Huawei HarmonyOS NEXT devices no longer run Android APKs, so a native HarmonyOS build is needed (check Huawei's latest policy).","4단계: 최신 화웨이 HarmonyOS NEXT는 안드로이드 APK를 실행하지 않아 별도의 HarmonyOS 네이티브 빌드가 필요합니다(최신 정책 확인)."],
+a5:["第五步：电脑端用 PWA，或用 Electron/Tauri 打包。","Step 5 – Desktop: PWA, or package with Electron/Tauri.","5단계: 데스크톱은 PWA 또는 Electron/Tauri로 패키징."],
+appNote:["若作为医疗产品销售，需遵守各国医疗器械法规（如中国 NMPA、美国 FDA、韩国 MFDS）和儿童数据保护法；课程展示阶段保持“教育/科普”定位。","If sold as a medical product, follow device regulations (e.g. NMPA, FDA, MFDS) and children's data-protection laws; keep an education positioning for the course demo.","의료제품으로 판매하려면 의료기기 규제(NMPA, FDA, MFDS 등)와 아동 개인정보 보호법을 준수해야 하며, 수업 발표 단계에서는 교육용 정체성을 유지하세요."]
+};
+const $=id=>document.getElementById(id);
+let L=1;
+try{const s=localStorage.getItem('lang');if(s!==null)L=+s;else{const n=navigator.language||'';L=n.startsWith('ko')?2:n.startsWith('zh')?0:1}}catch(e){}
+const t=k=>S[k][L];
+const F={name:'fName',goal:'fGoal',theme:'fTheme',side:'fSide',diff:'fDiff',size:'fSize',time:'fTime'};
+function apply(){
+ document.documentElement.lang=['zh','en','ko'][L];$('lang').value=L;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ if(!$('fName').dataset.u&&!$('fName').value)$('fName').placeholder=['我的第一个游戏','My first game','나의 첫 게임'][L];
+ if($('plan').style.display!=='none')gen();
+ if(typeof afterApply==='function')afterApply();
+}
+function show(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('on',on);if(on&&b.scrollIntoView)try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+ if(id!=='play')stopCam();if(id!=='marker')mOff();if(id!=='spine')stopSensor();if(id==='log')renderLog();if(id==='home')renderWeek();window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+$('lang').onchange=e=>{L=+e.target.value;try{localStorage.setItem('lang',L)}catch(x){}apply()};
+
+// ---- design
+function D(){return{name:$('fName').value.trim(),goal:+$('fGoal').value,theme:+$('fTheme').value,side:+$('fSide').value,diff:+$('fDiff').value,size:+$('fSize').value,time:+$('fTime').value,adapt:$('fAdapt').checked}}
+function sync(){$('vDiff').textContent=$('fDiff').value;$('vSize').textContent=$('fSize').value}
+function gen(){
+ const d=D();$('plan').style.display='block';
+ $('planName').textContent=(d.name||['我的第一个游戏','My first game','나의 첫 게임'][L])+' · '+[t('g1'),t('g2'),t('g3')][d.goal]+' · '+[t('th1'),t('th2'),t('th3')][d.theme]+' · '+[t('s1'),t('s2'),t('s3')][d.side];
+ $('planLine').textContent=t('pl').replace('{d}',d.diff).replace('{s}',d.size).replace('{t}',d.time).replace('{a}',d.adapt?t('yes'):t('no'));
+ $('planTip').textContent=t('tip'+d.goal);
+ try{localStorage.setItem('design',JSON.stringify(d))}catch(e){}
+}
+$('bGen').onclick=gen;
+['fDiff','fSize'].forEach(i=>$(i).oninput=sync);
+try{const s=JSON.parse(localStorage.getItem('design')||'null');if(s){$('fName').value=s.name||'';$('fGoal').value=s.goal;$('fTheme').value=s.theme;$('fSide').value=s.side;$('fDiff').value=s.diff;$('fSize').value=s.size;$('fTime').value=s.time;$('fAdapt').checked=!!s.adapt}else{$('fDiff').value=2;$('fSize').value=55;$('fTime').value=60;$('fAdapt').checked=true}}catch(e){$('fDiff').value=2;$('fSize').value=55;$('fTime').value=60}
+sync();
+
+// ---- camera + game
+const cv=$('cv'),cx=cv.getContext('2d'),vid=$('vid'),sm=document.createElement('canvas');sm.width=64;sm.height=48;
+const sx=sm.getContext('2d',{willReadFrequently:true});
+let stream=null,prev=null,mm=new Uint8Array(64*48),G=null,rec=null,chunks=[],blob=null,raf=0,pvUrl=null;
+async function startCam(){
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
+  vid.srcObject=stream;await vid.play();$('bPlay').disabled=false;$('camMsg').textContent='';prev=null;loop();
+ }catch(e){$('camMsg').textContent=t('camErr')}
+}
+function stopCam(){
+ if(G)endGame(true);cancelAnimationFrame(raf);
+ if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}
+ $('bPlay').disabled=true;cx.clearRect(0,0,640,480);
+}
+$('bCam').onclick=()=>{if(!stream)startCam()};
+function motion(){
+ sx.setTransform(-1,0,0,1,64,0);sx.drawImage(vid,0,0,64,48);
+ const d=sx.getImageData(0,0,64,48).data,g=new Uint8Array(3072);
+ for(let i=0;i<3072;i++){const v=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;g[i]=v;mm[i]=prev&&Math.abs(v-prev[i])>28?1:0}
+ prev=g;
+}
+function hit(b){
+ const x0=Math.max(0,Math.floor((b.x-b.r)/10)),x1=Math.min(63,Math.floor((b.x+b.r)/10)),y0=Math.max(0,Math.floor((b.y-b.r)/10)),y1=Math.min(47,Math.floor((b.y+b.r)/10));
+ let n=0,m=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){m++;n+=mm[y*64+x]}
+ return m>0&&n/m>0.22;
+}
+function spawn(){
+ const d=G.d,r=d.size*Math.pow(.93,G.lvl),lo=d.side===2?320+r:r,hi=d.side===1?320-r:640-r;
+ G.b.push({x:lo+Math.random()*(hi-lo),y:60+r+Math.random()*(480-120-2*r),r,t:performance.now()});
+}
+function life(){return Math.max(900,(6200-G.d.diff*950)*Math.pow(.88,G.lvl))}
+function outcome(ok){
+ ok?G.hits++:G.miss++;G.next=performance.now()+350;
+ if(G.d.adapt){G.h.push(ok?1:0);if(G.h.length>=5){const r=G.h.reduce((a,b)=>a+b)/5;if(r>=.8&&G.lvl<4)G.lvl++;else if(r<=.4&&G.lvl>-3)G.lvl--;G.h=[]}}
+}
+function loop(){
+ raf=requestAnimationFrame(loop);
+ if(!stream||vid.readyState<2)return;
+ cx.save();cx.translate(640,0);cx.scale(-1,1);cx.drawImage(vid,0,0,640,480);cx.restore();
+ motion();
+ if(!G)return;
+ const now=performance.now(),el=(now-G.start)/1000,E=['🎈','⭐','🍎'][G.d.theme];
+ if(el>=G.d.time){endGame(false);return}
+ while(G.b.length<2&&now>G.next)spawn();
+ for(const b of G.b.slice()){
+  if(now-b.t>400&&hit(b)){G.b.splice(G.b.indexOf(b),1);G.fx.push({x:b.x,y:b.y,t:now});outcome(true);continue}
+  const f=(now-b.t)/life();
+  if(f>=1){G.b.splice(G.b.indexOf(b),1);outcome(false);continue}
+  cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fillStyle=['rgba(255,122,168,.45)','rgba(92,207,176,.45)','rgba(255,201,77,.5)'][G.d.theme];cx.fill();
+  cx.beginPath();cx.arc(b.x,b.y,b.r+4,-1.57,-1.57+6.28*(1-f));cx.strokeStyle='#ffd23f';cx.lineWidth=5;cx.stroke();
+  cx.font=(b.r*1.5)+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#000';cx.fillText(E,b.x,b.y+2);
+ }
+ G.fx=G.fx.filter(f=>now-f.t<600);for(const f of G.fx){const k=(now-f.t)/600;cx.globalAlpha=1-k;cx.font=(30+50*k)+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('✨',f.x,f.y-20*k);cx.fillText('🎉',f.x+30*k,f.y-30*k)}cx.globalAlpha=1;
+ cx.fillStyle='rgba(90,50,140,.7)';cx.fillRect(0,0,640,40);cx.fillStyle='#fff';cx.font='20px system-ui,sans-serif';cx.textAlign='left';cx.textBaseline='middle';
+ cx.fillText('✔ '+G.hits+'   ✖ '+G.miss+'   Lv '+G.lvl,12,20);cx.textAlign='right';cx.fillText(t('tL')+' '+Math.ceil(G.d.time-el)+'s',628,20);
+}
+$('bPlay').onclick=()=>{
+ if(!stream||G)return;
+ const d=D();gen();
+ G={d,hits:0,miss:0,lvl:0,h:[],b:[],fx:[],next:0,start:performance.now()};
+ $('res').style.display='none';$('pv').style.display='none';$('bSave').style.display='none';blob=null;
+ if($('fRec').checked&&window.MediaRecorder){
+  try{
+   const mt=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+   chunks=[];rec=new MediaRecorder(cv.captureStream(30),mt?{mimeType:mt}:undefined);
+   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   rec.onstop=()=>{if(!chunks.length)return;blob=new Blob(chunks,{type:'video/webm'});if(pvUrl)URL.revokeObjectURL(pvUrl);pvUrl=URL.createObjectURL(blob);$('pv').src=pvUrl;$('pv').style.display='block';$('bSave').style.display='inline-block';$('recMsg').textContent=''};
+   rec.start();
+  }catch(e){rec=null}
+ }else{rec=null}
+ $('bPlay').disabled=true;
+};
+function endGame(silent){
+ const g=G;G=null;
+ if(rec&&rec.state!=='inactive')rec.stop();
+ if(!stream)return;$('bPlay').disabled=false;
+ if(silent||!g)return;
+ const n=g.hits+g.miss;
+ addLog({type:'game',name:g.d.name,acc:n?Math.round(100*g.hits/n):0,hits:g.hits,miss:g.miss,lvl:g.lvl,goal:g.d.goal,dur:g.d.time});
+ $('rHit').textContent=g.hits;$('rMiss').textContent=g.miss;$('rAcc').textContent=(n?Math.round(100*g.hits/n):0)+'%';$('rLvl').textContent=g.lvl;
+ $('res').style.display='block';
+ $('recMsg').textContent=(!rec&&$('fRec').checked&&!window.MediaRecorder)?t('noRec'):'';
+ $('res').scrollIntoView({behavior:'smooth'});
+}
+$('bSave').onclick=async()=>{
+ if(!blob)return;
+ try{
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const fn='cp-session-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.webm';
+  const dl=(window.claude&&claude.use)?await claude.use('downloads'):null;
+  if(dl){await dl.save({filename:fn,data:blob})}
+  else{const a=document.createElement('a');a.href=pvUrl;a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+  $('recMsg').textContent='';
+ }catch(e){$('recMsg').textContent=t('saveErr')}
+};
+
+// ===================== merged modules (spine screening, marker tracking, records) =====================
+const S2={
+sub:["基于证据的科普与互动工具：动作游戏、摄像头追踪、脊柱姿势筛查与训练记录","Evidence-based explainer and tools: motion games, camera tracking, spine posture screening and training records","근거 기반 안내와 도구: 모션 게임, 카메라 추적, 척추 자세 선별, 훈련 기록"],
+how:["① 设计动作游戏并用摄像头游玩；② 用“标记点训练”追踪动作次数与到位程度；③ 用“脊柱筛查”观察姿势（问卷、背部照片、前屈测量）；④ 在“记录趋势”查看变化并导出给治疗师。画面与照片只在本机处理，不上传。","1) Design a motion game and play it with the camera; 2) use marker tracking to count repetitions and reach; 3) use spine screening to observe posture (checklist, back photo, forward bend); 4) review changes in Records and export them for your therapist. Video and photos stay on this device.","① 모션 게임을 설계해 카메라로 플레이 ② 마커 훈련으로 횟수와 도달 정도 추적 ③ 척추 선별로 자세 관찰(체크리스트, 등 사진, 전굴 측정) ④ 기록·추이에서 변화를 확인하고 치료사에게 내보내기. 영상·사진은 기기에서만 처리됩니다."],
+nSpine:["脊柱筛查","Spine screen","척추 선별"],nMarker:["标记点训练","Marker tracking","마커 훈련"],nLog:["记录趋势","Records","기록·추이"],
+toolsT:["功能入口","Tools","기능 바로가기"],
+weekT:["本周概览","This week","이번 주"],wkSess:["训练次数","Sessions","훈련 횟수"],wkAtr:["最近前屈读数","Last forward bend","최근 전굴"],wkGame:["最近游戏命中率","Last game accuracy","최근 게임 적중률"],wkMk:["最近标记点到位率","Last marker reach","최근 마커 도달률"],wkGoal:["每周目标（次）","Weekly goal (sessions)","주간 목표(회)"],
+sfT:["开始前的安全检查","Safety check before playing","시작 전 안전 점검"],
+sf1:["周围留出空间，移开尖锐或易碎物品。","Clear the space and remove sharp or fragile items.","주변 공간을 확보하고 날카롭거나 깨지기 쉬운 물건을 치우세요."],
+sf2:["需要支撑的孩子请坐稳或扶好，由成人在旁陪同。","Children who need support should be seated or holding on, with an adult beside them.","지지가 필요한 아동은 앉거나 잡고, 성인이 곁에 있어야 합니다."],
+sf3:["出现疼痛、头晕、明显疲劳或不适时立即停止。","Stop at once if there is pain, dizziness, marked fatigue or discomfort.","통증·어지러움·심한 피로·불편이 있으면 즉시 중단하세요."],
+spT:["脊柱姿势筛查","Spine posture screening","척추 자세 선별"],
+spNote:["仅作家庭观察与趋势记录，不是诊断。孩子需在监护人陪同下使用；只保存数值，不保存照片或姓名。","Home observation and trend tracking only, not a diagnosis. Use with a guardian; only numbers are saved, never photos or names.","가정 관찰·추이 기록용이며 진단이 아닙니다. 보호자와 함께 사용하며 숫자만 저장되고 사진·이름은 저장되지 않습니다."],
+stQ:["风险问卷","Checklist","체크리스트"],stP:["背部照片","Back photo","등 사진"],stA:["前屈测量","Forward bend","전굴 측정"],stG:["说明","Guide","안내"],
+qT:["家长观察清单","Parent observation checklist","보호자 관찰 체크리스트"],
+qIntro:["请让孩子脱去上衣、自然站立，从背后观察，勾选符合的项目。","With the child's upper body unclothed and standing naturally, observe from behind and tick what applies.","상의를 벗기고 자연스럽게 세운 뒤 뒤에서 관찰하여 해당 항목을 체크하세요."],
+q1:["两侧肩膀不等高","One shoulder looks higher","어깨 높이가 다름"],q2:["一侧肩胛骨更突出","One shoulder blade sticks out more","한쪽 견갑골이 더 튀어나옴"],
+q3:["两侧腰线（腰部凹陷）不对称","Waist creases look uneven","허리선이 비대칭"],q4:["头部或躯干明显偏向一侧","Head or trunk shifts to one side","머리·몸통이 한쪽으로 치우침"],
+q5:["一侧髋部更高，或裤腰/裙摆不平","One hip is higher, or the waistband hangs unevenly","한쪽 골반이 높거나 옷 단이 고르지 않음"],q6:["向前弯腰时，一侧背部明显隆起","One side of the back is raised when bending forward","앞으로 숙일 때 한쪽 등이 솟음"],
+q7:["家族中有脊柱侧弯","Family history of scoliosis","가족 중 척추측만증이 있음"],q8:["处于快速生长期（约 10–14 岁）","In a growth spurt (about 10–14 years)","성장기(약 10–14세)"],
+qCalc:["计算风险","Calculate risk","위험도 계산"],qScore:["已勾选 {n}/8 项。","{n}/8 ticked.","{n}/8 항목 체크."],
+qLow:["提示较少：建议每 1–3 个月复查一次。","Few signs: re-check every 1–3 months.","징후가 적음: 1–3개월마다 다시 확인하세요."],
+qMid:["有一些提示：建议近期完成背部照片和前屈测量，并向医生咨询。","Some signs: do the back photo and forward-bend measurement soon, and ask a clinician.","일부 징후: 등 사진과 전굴 측정을 곧 하고 의료진과 상담하세요."],
+qHigh:["提示较多：建议尽快到小儿骨科或脊柱外科就诊。","Many signs: see a paediatric orthopaedic or spine clinician soon.","징후가 많음: 소아정형외과·척추 전문의를 빨리 방문하세요."],
+qNote:["这是帮助家长观察的清单，没有经过验证，不能替代医生检查。","This checklist is an observation aid, not validated, and cannot replace a clinical exam.","보호자 관찰용 체크리스트로 검증되지 않았으며 진료를 대체할 수 없습니다."],
+pT:["背部照片姿势分析","Back photo posture analysis","등 사진 자세 분석"],
+pTip:["手机放在孩子背部中间高度、距离约 2 米、保持水平拍摄。照片只在本机处理，不上传、不保存。","Hold the phone level at mid-back height about 2 m away. The photo stays on this device and is neither uploaded nor saved.","휴대폰을 등 중간 높이에서 수평으로 약 2m 거리에서 촬영하세요. 사진은 기기에서만 처리되며 업로드·저장되지 않습니다."],
+pPick:["选择照片","Choose photo","사진 선택"],pNone:["请先选择照片。","Choose a photo first.","먼저 사진을 선택하세요."],pUndo:["撤销一点","Undo point","점 취소"],pReset:["重新标点","Reset points","점 다시 찍기"],
+pNext:["请点击：{p}","Tap: {p}","터치: {p}"],pDone:["已完成标点。","All points marked.","점 표시 완료."],
+pt1:["颈部根部（C7）","Base of neck (C7)","목 아래(C7)"],pt2:["图左肩峰","Left shoulder tip (in image)","사진 왼쪽 어깨 끝"],pt3:["图右肩峰","Right shoulder tip (in image)","사진 오른쪽 어깨 끝"],
+pt4:["图左腰线","Left waist crease (in image)","사진 왼쪽 허리선"],pt5:["图右腰线","Right waist crease (in image)","사진 오른쪽 허리선"],pt6:["图左髂嵴","Left hip crest (in image)","사진 왼쪽 장골능"],pt7:["图右髂嵴","Right hip crest (in image)","사진 오른쪽 장골능"],pt8:["臀沟顶点","Top of gluteal cleft","엉덩이 골 맨 위"],
+pRes:["测量结果","Measurements","측정 결과"],rSh:["肩线倾斜","Shoulder tilt","어깨선 기울기"],rWa:["腰线倾斜","Waist tilt","허리선 기울기"],rHi:["髋线倾斜","Hip tilt","골반선 기울기"],rTr:["躯干偏移","Trunk shift","몸통 치우침"],
+lowL:["图左侧较低","image-left lower","사진 왼쪽이 낮음"],lowR:["图右侧较低","image-right lower","사진 오른쪽이 낮음"],toL:["偏向图左","towards image-left","사진 왼쪽으로"],toR:["偏向图右","towards image-right","사진 오른쪽으로"],lvl:["基本水平","level","수평"],
+pFlag:["数值 ≥ 3° 的项目值得与医生讨论（示意性提示，不是诊断标准）。拍摄时手机没拿平也会造成误差。","Items at 3° or more are worth discussing with a clinician (an illustrative flag, not a diagnostic cut-off). A tilted phone also adds error.","3° 이상인 항목은 의료진과 상의해 보세요(예시 기준이며 진단 기준이 아닙니다). 휴대폰이 기울어지면 오차가 생깁니다."],
+pSave:["保存到记录","Save to records","기록에 저장"],saved:["已保存 ✔","Saved ✔","저장됨 ✔"],
+aT:["前屈测量（ATR）","Forward bend (ATR)","전굴 측정(ATR)"],
+aS1:["① 把手机平放在平整桌面上，点“开启传感器”，再点“归零”。","1) Lay the phone on a flat table, tap Start sensor, then Zero.","① 휴대폰을 평평한 탁자에 놓고 센서 켜기 후 영점을 누르세요."],
+aS2:["② 孩子双脚并拢、双臂下垂，慢慢向前弯腰到背部大致水平。","2) The child stands feet together, arms hanging, and bends forward until the back is about level.","② 아이가 발을 모으고 팔을 늘어뜨린 채 등이 대략 수평이 될 때까지 숙입니다."],
+aS3:["③ 把手机放在背部最突出处，与脊柱垂直，读数稳定后点“取当前读数”。","3) Place the phone across the most prominent part of the back, perpendicular to the spine; when steady tap Capture.","③ 등이 가장 튀어나온 곳에 척추와 수직으로 놓고, 안정되면 현재 값 가져오기를 누르세요."],
+aOri:["手机方向","Phone orientation","휴대폰 방향"],aO1:["横放（长边垂直于脊柱）","Landscape (long edge across the spine)","가로(긴 변이 척추와 수직)"],aO2:["竖放（长边沿脊柱）","Portrait (long edge along the spine)","세로(긴 변이 척추 방향)"],
+aOn:["开启传感器","Start sensor","센서 켜기"],aZero:["归零","Zero","영점"],aLive:["实时倾角","Live tilt","실시간 기울기"],aCap:["取当前读数","Capture reading","현재 값 가져오기"],
+aMan:["或手动输入量角器/脊柱侧弯测量仪读数（°）","Or enter a protractor / scoliometer reading (°)","또는 각도기·측만계 값(°) 직접 입력"],aSave:["保存测量","Save measurement","측정 저장"],
+aNoSens:["没有检测到传感器（电脑通常没有），请手动输入读数。","No sensor detected (computers usually have none); enter the reading manually.","센서가 감지되지 않았습니다(컴퓨터는 보통 없음). 직접 입력하세요."],
+aDeny:["传感器权限被拒绝，请手动输入读数。","Sensor permission denied; enter the reading manually.","센서 권한이 거부되었습니다. 직접 입력하세요."],
+aLowR:["低于常用转诊参考值（约 7°），建议继续定期复查。","Below the common referral reference (about 7°); keep re-checking regularly.","일반적인 의뢰 참고값(약 7°) 미만이므로 정기적으로 다시 측정하세요."],
+aHighR:["达到或超过常用转诊参考值（约 7°），建议咨询小儿骨科或脊柱外科。","At or above the common referral reference (about 7°); consider seeing a paediatric orthopaedic or spine clinician.","일반적인 의뢰 참고값(약 7°) 이상이므로 소아정형외과·척추 전문의와 상담하세요."],
+aBad:["请输入 0–40 之间的数值。","Enter a value between 0 and 40.","0–40 사이의 값을 입력하세요."],
+gT:["怎么用，怎么看","How to use and read it","사용법과 해석"],
+g1:["脊柱侧弯通常以站立 X 线上 Cobb 角 ≥ 10° 来定义；本网站无法测量 Cobb 角。","Scoliosis is usually defined as a Cobb angle of 10° or more on a standing X-ray; this site cannot measure a Cobb angle.","척추측만증은 보통 서서 찍은 X선에서 Cobb각 10° 이상으로 정의하며, 이 사이트는 Cobb각을 측정할 수 없습니다."],
+g2:["前屈测量（ATR）约 7° 常被用作建议转诊的参考值，但不同地区和机构的标准不同。","About 7° of trunk rotation (ATR) is often used as a referral reference, but standards differ by region and institution.","체간 회전각(ATR) 약 7°는 의뢰 참고값으로 자주 쓰이지만 지역·기관마다 기준이 다릅니다."],
+g3:["所有阈值只是参考，不是诊断标准；结果异常或有疑问时，请找小儿骨科或脊柱外科医生。","All thresholds are references, not diagnostic criteria; if results look abnormal or you are unsure, see a paediatric orthopaedic or spine clinician.","모든 기준은 참고값일 뿐 진단 기준이 아닙니다. 이상하거나 의문이 있으면 소아정형외과·척추 전문의를 찾으세요."],
+g4:["建议每 1–3 个月测量一次，观察角度是否在增大；14 岁以下儿童请在监护人陪同下使用。","Measure every 1–3 months and watch whether the angle increases; children under 14 should use this with a guardian.","1–3개월마다 측정해 각도가 커지는지 보세요. 14세 미만은 보호자와 함께 사용하세요."],
+g5:["脊柱侧弯与脑瘫：脑瘫儿童（尤其运动功能受限较重者）发生脊柱侧弯的风险更高，建议在康复团队指导下定期监测。","Scoliosis and cerebral palsy: children with CP, especially those with greater motor limitation, are at higher risk of scoliosis; monitor regularly under the rehabilitation team's guidance.","척추측만증과 뇌성마비: 뇌성마비 아동, 특히 운동 제한이 큰 경우 위험이 높으므로 재활팀 지도 아래 정기적으로 확인하세요."],
+mT:["标记点训练追踪","Marker-based exercise tracking","마커 기반 운동 추적"],
+mIntro:["在手腕、脚踝或腰部贴一个鲜艳的贴纸，用摄像头追踪它的位置，统计动作次数和到位程度。画面只在本机处理。","Stick a bright marker on the wrist, ankle or waist; the camera tracks it to count repetitions and how far each one reaches. Video stays on this device.","손목·발목·허리에 밝은 스티커를 붙이면 카메라가 위치를 추적해 횟수와 도달 정도를 셉니다. 영상은 기기에서만 처리됩니다."],
+mEx:["训练动作","Exercise","운동"],mE1:["举臂（标记贴手腕）","Arm raise (marker on wrist)","팔 들기(손목)"],mE2:["坐站转移（标记贴腰部）","Sit-to-stand (marker on waist)","앉았다 일어서기(허리)"],mE3:["侧抬腿（标记贴脚踝）","Side leg raise (marker on ankle)","다리 옆으로 들기(발목)"],mE4:["其他动作","Other movement","기타 동작"],
+mCam:["开启摄像头","Start camera","카메라 켜기"],mSw:["切换摄像头","Switch camera","카메라 전환"],mOff:["关闭摄像头","Stop camera","카메라 끄기"],mSens:["颜色灵敏度","Colour sensitivity","색상 민감도"],
+mPick:["在画面中点一下标记，选取它的颜色。","Tap the marker in the picture to choose its colour.","화면에서 마커를 눌러 색을 선택하세요."],
+mStart:["记录起始位置","Set start position","시작 위치 저장"],mTarget:["记录目标位置","Set target position","목표 위치 저장"],mGo:["开始训练","Start training","훈련 시작"],mEnd:["结束训练","End training","훈련 종료"],
+mReps:["次数","Reps","횟수"],mMet:["达标次数","On target","목표 달성"],mAcc:["平均到位率","Avg. reach","평균 도달률"],
+mNeed:["请先选色，并记录起始和目标位置（两点要有一定距离）。","Pick the colour and set start and target positions first (they must be apart).","먼저 색을 고르고 시작·목표 위치를 저장하세요(두 점은 떨어져 있어야 함)."],
+mLost:["看不到标记：请调整灵敏度或光线。","Marker not seen: adjust sensitivity or lighting.","마커가 보이지 않습니다. 민감도나 조명을 조정하세요."],
+mRule:["到位率 ≥ 80% 记为达标。","A rep with reach of 80% or more counts as on target.","도달률 80% 이상이면 목표 달성으로 계산합니다."],
+lT:["记录与趋势","Records and trends","기록·추이"],lTip:["建议每 1–3 个月测量一次，观察角度是否增大。虚线为约 7° 的参考线。","Measure every 1–3 months and watch whether the angle increases. The dashed line marks about 7°.","1–3개월마다 측정해 각도가 커지는지 보세요. 점선은 약 7° 기준선입니다."],
+lCh1:["前屈测量趋势（°）","Forward-bend trend (°)","전굴 측정 추이(°)"],lCh2:["游戏命中率趋势（%）","Game accuracy trend (%)","게임 적중률 추이(%)"],lCh3:["标记点到位率趋势（%）","Marker reach trend (%)","마커 도달률 추이(%)"],
+lHist:["历史记录","History","기록 목록"],lCsv:["导出 CSV","Export CSV","CSV 내보내기"],lPrint:["打印/保存报告","Print / save report","인쇄·보고서 저장"],lClear:["清除全部记录","Clear all records","모든 기록 삭제"],
+lConfirm:["确定清除全部记录吗？此操作不能撤销。","Clear all records? This cannot be undone.","모든 기록을 삭제할까요? 되돌릴 수 없습니다."],lEmpty:["还没有记录。","No records yet.","기록이 없습니다."],lNoData:["数据不足","Not enough data","데이터 부족"],
+tyGame:["游戏","Game","게임"],tyAtr:["前屈","Forward bend","전굴"],tyPhoto:["背部照片","Back photo","등 사진"],tyRisk:["问卷","Checklist","체크리스트"],tyMk:["标记点","Marker","마커"],
+dReps:["次","reps","회"],dMet:["达标","on target","달성"],dHits:["命中","hits","적중"]
+};
+Object.assign(S,S2);
+
+// ---- records (localStorage with in-memory fallback)
+const LOGK='cpv_log';
+let LOG=[];
+try{LOG=JSON.parse(localStorage.getItem(LOGK)||'[]')||[]}catch(e){LOG=[]}
+function addLog(e){LOG.push(Object.assign({ts:Date.now()},e));LOG=LOG.slice(-500);try{localStorage.setItem(LOGK,JSON.stringify(LOG))}catch(x){}}
+function saveLog(){try{localStorage.setItem(LOGK,JSON.stringify(LOG))}catch(x){}}
+const loc=()=>['zh-CN','en-US','ko-KR'][L];
+const fmtD=ts=>new Date(ts).toLocaleString(loc(),{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const lastOf=ty=>{for(let i=LOG.length-1;i>=0;i--)if(LOG[i].type===ty)return LOG[i];return null};
+
+// ---- home: weekly summary
+let GOAL=3;try{GOAL=+localStorage.getItem('cpv_goal')||3}catch(e){}
+function renderWeek(){
+ const wk=Date.now()-7*864e5,n=LOG.filter(e=>e.ts>=wk&&(e.type==='game'||e.type==='marker')).length;
+ $('wSess').textContent=n;$('wGoal').value=GOAL;$('wBar').style.width=Math.min(100,100*n/GOAL)+'%';
+ const a=lastOf('atr'),g=lastOf('game'),m=lastOf('marker');
+ $('wAtr').textContent=a?a.deg+'°':'—';$('wGame').textContent=g?g.acc+'%':'—';$('wMk').textContent=m?m.acc+'%':'—';
+}
+$('wGoal').onchange=e=>{GOAL=Math.max(1,Math.min(21,+e.target.value||3));try{localStorage.setItem('cpv_goal',GOAL)}catch(x){}renderWeek()};
+
+// ---- spine: sub tabs
+function subShow(k){
+ document.querySelectorAll('.spn').forEach(s=>s.classList.toggle('on',s.id==='sub-'+k));
+ document.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===k));
+ if(k!=='a')stopSensor();
+}
+document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>subShow(b.dataset.sub));
+
+// ---- spine: checklist
+let qLast=null;
+function qCalc(){
+ const on=[...document.querySelectorAll('[data-q]')].filter(c=>c.checked),n=on.length,has6=on.some(c=>c.dataset.q==='6');
+ const lv=n>=4?2:(n>=2||has6)?1:0;qLast={n,lv};
+ const r=$('qRes');r.style.display='block';r.className='res lv'+lv;
+ r.textContent=t('qScore').replace('{n}',n)+' '+t(['qLow','qMid','qHigh'][lv]);
+ addLog({type:'risk',n,lv});
+}
+$('qCalc').onclick=qCalc;
+
+// ---- spine: back photo
+const pc=$('pc'),px=pc.getContext('2d');let pImg=null,pPts=[];
+const PN=['pt1','pt2','pt3','pt4','pt5','pt6','pt7','pt8'],PCOL=['#e0457f','#2f6fed','#2f6fed','#18a075','#18a075','#f0a030','#f0a030','#e0457f'];
+$('pPick').onclick=()=>$('pFile').click();
+$('pFile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{pImg=im;pPts=[];pDraw();setTimeout(()=>URL.revokeObjectURL(u),2000)};im.onerror=()=>URL.revokeObjectURL(u);im.src=u;e.target.value='';
+};
+function ang(a,b){let g=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;while(g>90)g-=180;while(g<-90)g+=180;return g}
+function pCalc(){
+ const P=pPts;
+ const sh=ang(P[1],P[2]),wa=ang(P[3],P[4]),hi=ang(P[5],P[6]),tr=Math.atan2(P[0].x-P[7].x,P[7].y-P[0].y)*180/Math.PI;
+ return{sh,wa,hi,tr};
+}
+function sideTxt(v,lo,hi){return Math.abs(v)<0.5?t('lvl'):(v>0?t(hi):t(lo))}
+function pDraw(){
+ const W=480,s=pImg?Math.min(W/pImg.width,640/pImg.height,1.5):1;
+ if(pImg){pc.width=Math.round(pImg.width*s);pc.height=Math.round(pImg.height*s);px.drawImage(pImg,0,0,pc.width,pc.height)}else{px.clearRect(0,0,pc.width,pc.height)}
+ const lines=[[1,2],[3,4],[5,6],[0,7]];
+ px.lineWidth=2;px.strokeStyle='rgba(255,255,255,.9)';
+ for(const [a,b] of lines)if(pPts[a]&&pPts[b]){px.beginPath();px.moveTo(pPts[a].x,pPts[a].y);px.lineTo(pPts[b].x,pPts[b].y);px.stroke()}
+ pPts.forEach((p,i)=>{px.beginPath();px.arc(p.x,p.y,7,0,7);px.fillStyle=PCOL[i];px.fill();px.strokeStyle='#fff';px.stroke();px.fillStyle='#fff';px.font='bold 11px sans-serif';px.textAlign='center';px.textBaseline='middle';px.fillText(i+1,p.x,p.y+.5)});
+ $('pHint').textContent=!pImg?t('pNone'):pPts.length<8?t('pNext').replace('{p}',pPts.length+1+'. '+t(PN[pPts.length])):t('pDone');
+ const done=pImg&&pPts.length===8;$('pOut').style.display=done?'block':'none';$('pMsg').textContent='';
+ if(done){
+  const r=pCalc(),rows=[['rSh',r.sh,'lowL','lowR'],['rWa',r.wa,'lowL','lowR'],['rHi',r.hi,'lowL','lowR'],['rTr',r.tr,'toL','toR']];
+  $('pTbl').innerHTML=rows.map(([k,v,a,b])=>'<tr><th>'+t(k)+'</th><td>'+Math.abs(v).toFixed(1)+'° '+(Math.abs(v)>=3?'⚠ ':'')+'· '+sideTxt(v,a,b)+'</td></tr>').join('');
+ }
+}
+pc.onclick=e=>{
+ if(!pImg||pPts.length>=8)return;const r=pc.getBoundingClientRect();
+ pPts.push({x:(e.clientX-r.left)*pc.width/r.width,y:(e.clientY-r.top)*pc.height/r.height});pDraw();
+};
+$('pUndo').onclick=()=>{pPts.pop();pDraw()};$('pReset').onclick=()=>{pPts=[];pDraw()};
+$('pSave').onclick=()=>{
+ if(pPts.length<8)return;const r=pCalc(),f=v=>+Math.abs(v).toFixed(1);
+ addLog({type:'photo',sh:f(r.sh),wa:f(r.wa),hi:f(r.hi),tr:f(r.tr)});$('pMsg').textContent=' '+t('saved');
+};
+
+// ---- spine: forward bend (device orientation)
+let sRaw=null,sZero=0;
+function onOri(e){const v=$('aOri').value==='0'?e.beta:e.gamma;if(v==null)return;sRaw=v;$('aLiveV').textContent=(v-sZero).toFixed(1)+'°'}
+async function startSensor(){
+ try{
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){$('aMsg').textContent=t('aDeny');return}
+  }
+  window.removeEventListener('deviceorientation',onOri);window.addEventListener('deviceorientation',onOri);
+  sRaw=null;$('aMsg').textContent='';setTimeout(()=>{if(sRaw===null)$('aMsg').textContent=t('aNoSens')},1500);
+ }catch(e){$('aMsg').textContent=t('aDeny')}
+}
+function stopSensor(){window.removeEventListener('deviceorientation',onOri)}
+$('aOn').onclick=startSensor;
+$('aZero').onclick=()=>{if(sRaw!==null){sZero=sRaw;$('aLiveV').textContent='0.0°'}};
+$('aOri').onchange=()=>{sZero=0};
+$('aCap').onclick=()=>{if(sRaw!==null)$('aMan').value=Math.abs(sRaw-sZero).toFixed(1)};
+$('aSave').onclick=()=>{
+ const v=parseFloat($('aMan').value),r=$('aRes');r.style.display='block';
+ if(!(v>=0&&v<=40)){r.className='res lv1';r.textContent=t('aBad');return}
+ const hi=v>=7;r.className='res lv'+(hi?2:0);r.textContent=v.toFixed(1)+'° · '+t(hi?'aHighR':'aLowR');
+ addLog({type:'atr',deg:+v.toFixed(1)});
+};
+
+// ---- marker tracking (colour centroid)
+const mc=$('mc'),mx=mc.getContext('2d'),mv=$('mv'),ms=document.createElement('canvas');ms.width=160;ms.height=120;
+const msx=ms.getContext('2d',{willReadFrequently:true});
+let mStream=null,mFace='user',mRaf=0,mCol=null,mPos=null,mSP=null,mTP=null,mSess=null,mSeen=0,mFx=0;
+async function mCamOn(){
+ try{
+  mTracks();mStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:mFace,width:640,height:480},audio:false});
+  mv.srcObject=mStream;await mv.play();$('mMsg').textContent='';cancelAnimationFrame(mRaf);mLoop();
+ }catch(e){$('mMsg').textContent=t('camErr')}
+}
+function mTracks(){if(mStream){mStream.getTracks().forEach(x=>x.stop());mStream=null}}
+function mOff(){if(mSess)mEnd();cancelAnimationFrame(mRaf);mTracks();mx.clearRect(0,0,640,480);mPos=null}
+function mProg(){const dx=mTP.x-mSP.x,dy=mTP.y-mSP.y;return((mPos.x-mSP.x)*dx+(mPos.y-mSP.y)*dy)/(dx*dx+dy*dy)}
+function mLoop(){
+ mRaf=requestAnimationFrame(mLoop);
+ if(!mStream||mv.readyState<2)return;
+ const mir=mFace==='user',now=performance.now();
+ mx.save();if(mir){mx.translate(640,0);mx.scale(-1,1)}mx.drawImage(mv,0,0,640,480);mx.restore();
+ msx.save();if(mir){msx.translate(160,0);msx.scale(-1,1)}msx.drawImage(mv,0,0,160,120);msx.restore();
+ if(mCol){
+  const d=msx.getImageData(0,0,160,120).data,thr=20+(+$('mSens').value)*14,t2=thr*thr;let sxs=0,sys=0,n=0;
+  for(let i=0,p=0;i<d.length;i+=4,p++){const a=d[i]-mCol[0],b=d[i+1]-mCol[1],c=d[i+2]-mCol[2];if(a*a+b*b+c*c<t2){sxs+=p%160;sys+=(p/160)|0;n++}}
+  if(n>=10){const x=sxs/n*4,y=sys/n*4;mPos=mPos?{x:mPos.x*.5+x*.5,y:mPos.y*.5+y*.5}:{x,y};mSeen=now}else if(now-mSeen>800)mPos=null;
+ }
+ if(mSP&&mTP){mx.setLineDash([8,6]);mx.strokeStyle='rgba(255,255,255,.8)';mx.lineWidth=2;mx.beginPath();mx.moveTo(mSP.x,mSP.y);mx.lineTo(mTP.x,mTP.y);mx.stroke();mx.setLineDash([])}
+ const ring=(p,c,l)=>{if(!p)return;mx.beginPath();mx.arc(p.x,p.y,16,0,7);mx.strokeStyle=c;mx.lineWidth=4;mx.stroke();mx.fillStyle=c;mx.font='bold 14px sans-serif';mx.textAlign='center';mx.fillText(l,p.x,p.y-22)};
+ ring(mSP,'#5ccfb0','S');ring(mTP,'#ffd23f','T');
+ if(mPos){mx.beginPath();mx.arc(mPos.x,mPos.y,10,0,7);mx.fillStyle='rgba(224,69,127,.85)';mx.fill();mx.strokeStyle='#fff';mx.lineWidth=2;mx.stroke()}
+ if(mSess&&mPos&&mSP&&mTP){
+  const p=mProg();mSess.peak=Math.max(mSess.peak,p);if(p>.4)mSess.moved=true;
+  if(mSess.moved&&p<.25){const pk=mSess.peak,acc=pk<=1?pk:Math.max(0,2-pk);mSess.reps++;mSess.sum+=acc;if(acc>=.8)mSess.met++;mSess.moved=false;mSess.peak=0;mFx=now;mUi()}
+ }
+ if(mSess&&!mPos){mx.fillStyle='rgba(90,50,140,.75)';mx.fillRect(0,0,640,34);mx.fillStyle='#fff';mx.font='18px sans-serif';mx.textAlign='left';mx.fillText(t('mLost'),10,23)}
+ if(now-mFx<500){mx.globalAlpha=1-(now-mFx)/500;mx.font='48px serif';mx.textAlign='center';mx.fillText('✨',320,240);mx.globalAlpha=1}
+}
+function mUi(){const s=mSess||{reps:0,met:0,sum:0};$('mReps').textContent=s.reps;$('mMetV').textContent=s.met;$('mAccV').textContent=(s.reps?Math.round(100*s.sum/s.reps):0)+'%'}
+mc.onclick=e=>{
+ if(!mStream)return;const r=mc.getBoundingClientRect(),x=(e.clientX-r.left)*160/r.width|0,y=(e.clientY-r.top)*120/r.height|0;
+ const d=msx.getImageData(Math.max(0,x-2),Math.max(0,y-2),5,5).data;let R=0,Gc=0,B=0,n=d.length/4;
+ for(let i=0;i<d.length;i+=4){R+=d[i];Gc+=d[i+1];B+=d[i+2]}mCol=[R/n,Gc/n,B/n];mPos=null;
+};
+$('mCam').onclick=()=>{if(!mStream)mCamOn()};
+$('mSw').onclick=()=>{mFace=mFace==='user'?'environment':'user';if(mStream)mCamOn()};
+$('mOff').onclick=mOff;
+$('mSetS').onclick=()=>{if(mPos)mSP={x:mPos.x,y:mPos.y};else $('mMsg').textContent=t('mLost')};
+$('mSetT').onclick=()=>{if(mPos)mTP={x:mPos.x,y:mPos.y};else $('mMsg').textContent=t('mLost')};
+$('mGo').onclick=()=>{
+ if(!mStream||!mCol||!mSP||!mTP||Math.hypot(mTP.x-mSP.x,mTP.y-mSP.y)<40){$('mMsg').textContent=t('mNeed');return}
+ $('mMsg').textContent='';mSess={reps:0,met:0,sum:0,peak:0,moved:false};mUi();
+};
+function mEnd(){
+ const s=mSess;mSess=null;
+ if(s&&s.reps>0)addLog({type:'marker',ex:+$('mEx').value,reps:s.reps,met:s.met,acc:Math.round(100*s.sum/s.reps)});
+ if(s){$('mReps').textContent=s.reps;$('mMetV').textContent=s.met;$('mAccV').textContent=(s.reps?Math.round(100*s.sum/s.reps):0)+'%'}
+}
+$('mEnd').onclick=mEnd;
+$('mSens').oninput=()=>{$('vSens').textContent=$('mSens').value};$('vSens').textContent=$('mSens').value;
+
+// ---- records: charts, history, export
+function chart(cvs,pts,ref,unit){
+ const c=cvs.getContext('2d'),W=cvs.width,H=cvs.height,cs=getComputedStyle(document.body),tx=cs.getPropertyValue('--tx').trim()||'#333',mu=cs.getPropertyValue('--mu').trim()||'#777',ac=cs.getPropertyValue('--ac').trim()||'#e0457f',bd=cs.getPropertyValue('--bd').trim()||'#ddd';
+ c.clearRect(0,0,W,H);c.font='13px sans-serif';
+ if(!pts.length){c.fillStyle=mu;c.textAlign='center';c.fillText(t('lNoData'),W/2,H/2);return}
+ const l=40,r=14,tp=14,b=26,vmax=unit==='%'?100:Math.max(1,...pts.map(p=>p.v),ref||0)*1.2,X=i=>pts.length===1?(l+W-r)/2:l+(W-l-r)*i/(pts.length-1),Y=v=>tp+(H-tp-b)*(1-v/vmax);
+ c.strokeStyle=bd;c.lineWidth=1;c.fillStyle=mu;c.textAlign='right';
+ for(let k=0;k<=4;k++){const v=vmax*k/4,y=Y(v);c.beginPath();c.moveTo(l,y);c.lineTo(W-r,y);c.stroke();c.fillText(v.toFixed(unit==='%'?0:1),l-6,y+4)}
+ if(ref){c.setLineDash([6,5]);c.strokeStyle='#f0663f';c.beginPath();c.moveTo(l,Y(ref));c.lineTo(W-r,Y(ref));c.stroke();c.setLineDash([])}
+ c.strokeStyle=ac;c.lineWidth=2.5;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(X(i),Y(p.v)):c.moveTo(X(i),Y(p.v)));c.stroke();
+ pts.forEach((p,i)=>{c.beginPath();c.arc(X(i),Y(p.v),4,0,7);c.fillStyle=ac;c.fill()});
+ c.fillStyle=mu;c.textAlign='left';c.fillText(fmtD(pts[0].ts),l,H-6);c.textAlign='right';c.fillText(fmtD(pts[pts.length-1].ts),W-r,H-6);
+}
+function descr(e){
+ switch(e.type){
+  case'game':return(e.name?e.name+' · ':'')+e.acc+'% ('+e.hits+'/'+(e.hits+e.miss)+') Lv'+e.lvl;
+  case'atr':return e.deg+'°';
+  case'photo':return t('rSh')+' '+e.sh+'° · '+t('rWa')+' '+e.wa+'° · '+t('rHi')+' '+e.hi+'° · '+t('rTr')+' '+e.tr+'°';
+  case'risk':return e.n+'/8 · '+t(['qLow','qMid','qHigh'][e.lv]);
+  case'marker':return t(['mE1','mE2','mE3','mE4'][e.ex]||'mE4')+' · '+e.reps+' '+t('dReps')+', '+e.met+' '+t('dMet')+', '+e.acc+'%';
+ }
+ return'';
+}
+const TYN={game:'tyGame',atr:'tyAtr',photo:'tyPhoto',risk:'tyRisk',marker:'tyMk'};
+function renderLog(){
+ chart($('ch1'),LOG.filter(e=>e.type==='atr').map(e=>({ts:e.ts,v:e.deg})),7,'°');
+ chart($('ch2'),LOG.filter(e=>e.type==='game').map(e=>({ts:e.ts,v:e.acc})),0,'%');
+ chart($('ch3'),LOG.filter(e=>e.type==='marker').map(e=>({ts:e.ts,v:e.acc})),0,'%');
+ const rows=LOG.slice().reverse().slice(0,60);
+ $('lList').innerHTML=rows.length?'<table class="tbl">'+rows.map(e=>'<tr><td>'+fmtD(e.ts)+'</td><td><span class="tag">'+t(TYN[e.type])+'</span>'+descr(e).replace(/</g,'&lt;')+'</td></tr>').join('')+'</table>':'<p class="mu">'+t('lEmpty')+'</p>';
+}
+function csvEsc(s){s=String(s);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+$('lCsv').onclick=()=>{
+ const rows=[['date','type','metric','value','extra']];
+ for(const e of LOG){
+  const d=new Date(e.ts).toISOString();
+  if(e.type==='game')rows.push([d,'game','accuracy_pct',e.acc,'hits='+e.hits+';miss='+e.miss+';level='+e.lvl+';goal='+e.goal+';sec='+e.dur]);
+  else if(e.type==='atr')rows.push([d,'forward_bend','ATR_deg',e.deg,'']);
+  else if(e.type==='photo')rows.push([d,'back_photo','shoulder_tilt_deg',e.sh,'waist='+e.wa+';hip='+e.hi+';trunk_shift='+e.tr]);
+  else if(e.type==='risk')rows.push([d,'checklist','items_ticked',e.n,'level='+e.lv]);
+  else if(e.type==='marker')rows.push([d,'marker','reach_pct',e.acc,'exercise='+e.ex+';reps='+e.reps+';on_target='+e.met]);
+ }
+ const blob=new Blob(['﻿'+rows.map(r=>r.map(csvEsc).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download='cp-rehab-records.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+};
+$('lPrint').onclick=()=>{renderLog();window.print()};
+$('lClear').onclick=()=>{if(confirm(t('lConfirm'))){LOG=[];saveLog();renderLog();renderWeek()}};
+
+// re-render language-dependent dynamic text
+function afterApply(){
+ pDraw();renderWeek();
+ if(qLast){const r=$('qRes');r.textContent=t('qScore').replace('{n}',qLast.n)+' '+t(['qLow','qMid','qHigh'][qLast.lv])}
+ if($('log').classList.contains('on'))renderLog();
+}
+subShow('q');
+
+apply();show('home');
+</script></body></html>
+
+</body></html>
