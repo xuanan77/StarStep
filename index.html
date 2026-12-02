@@ -233,7 +233,7 @@ nav div{scrollbar-width:thin}
   <div id="ciBox"><p class="mu"><b data-i="kGuideT"></b> <span data-i="kGuideD"></span></p><p class="mu" data-i="kJ"></p><div class="subtabs"><button data-mm="S" data-i="kPS"></button><button data-mm="T" data-i="kPT"></button></div>
    <p class="mu" id="mHint"></p>
    <label><span data-i="kSize"></span> <b id="vSens"></b><input type="range" id="mSens" min="20" max="90" step="5" value="45"></label><button class="btn alt" id="mClr" data-i="kClr"></button></div>
-  <button class="btn" id="mGo" data-i="mGo"></button><button class="btn alt" id="mEnd" data-i="mEnd"></button>
+  <label class="chk"><input type="checkbox" id="mVoice" checked><span data-i="kVoice"></span></label><button class="btn" id="mGo" data-i="mGo"></button><button class="btn alt" id="mEnd" data-i="mEnd"></button>
   <div class="stats"><div><b id="mReps">0</b><span data-i="mReps"></span></div><div><b id="mMetV">0</b><span data-i="kTime"></span></div><div><b id="mAccV">0</b><span data-i="kPace"></span></div></div>
   <p class="mu" id="mRuleP"></p><p class="mu" data-i="priv"></p></div>
 </section>
@@ -626,6 +626,11 @@ kHS:["点一下画面，放一个“起点”圆圈（圆圈会固定在点的�
 kHT:["再点一下画面，放“目标”圆圈。肢体动到目标圈、再回到起点圈算一次。","Tap again to place the Target circle. Moving into Target and back into Start counts once.","다시 터치해 ‘목표’ 원을 놓으세요. 목표 원으로 갔다가 시작 원으로 돌아오면 1회입니다."],
 kGuideT:["起点与目标点（可手动添加）","Start & target points (add by hand)","시작·목표 점(직접 추가)"],
 kGuideD:["在画面上点一下放“起点”，再点一下放“目标”，孩子一看就懂：把手（或脚）从起点移到目标。骨架模式下，设置了两个点就按“关节进入目标圈、再回起点圈”计数；不设则按角度规则计数。","Tap the picture once for Start and once for Target, so a child can see: move the hand (or foot) from here to there. In skeleton mode, with both points set a repetition counts when the tracked joint enters the Target circle and returns to Start; without points the angle rules are used.","화면을 한 번 터치해 시작, 다시 터치해 목표를 놓으면 아이가 ‘여기서 저기로 손(발)을 옮긴다’는 것을 바로 알 수 있습니다. 골격 모드에서 두 점을 놓으면 관절이 목표 원에 들어갔다 시작 원으로 돌아올 때 1회로 세고, 없으면 각도 규칙을 씁니다."],
+kVoice:["语音播报（每完成一次夸奖，每5个、10个特别鼓励）","Voice cheering (praise every rep, extra cheers at 5, 10, …)","음성 응원(1회마다 칭찬, 5·10회마다 특별 응원)"],
+kP:[["真棒","很好","做得好","加油","太好了"],["Great","Nice","Well done","Keep going","Awesome"],["잘했어요","좋아요","멋져요","힘내요","최고예요"]],
+kP5:["太棒了！已经完成{n}个！","Fantastic! {n} done!","대단해요! 벌써 {n}개!"],
+kP10:["哇！{n}个！你是小冠军！","Wow! {n} reps! You're a champion!","와! {n}개! 챔피언이에요!"],
+kPE:["训练完成，一共{n}次，你真厉害！","All done, {n} in total. You were amazing!","훈련 끝! 모두 {n}번, 정말 잘했어요!"],
 kClr:["清除两个点","Clear both points","두 점 지우기"],kLS:["起点","Start","시작"],kLT:["目标","Target","목표"],
 kJ:["计数的关节：举臂/屈肘＝手腕，坐站＝头部，侧抬腿＝脚踝。","Tracked joint: wrist for arm raise / elbow bend, head for sit-to-stand, ankle for side leg raise.","추적 관절: 팔 들기·팔꿈치=손목, 앉았다 일어서기=머리, 다리 들기=발목."],
 kSize:["圆圈大小","Circle size","원 크기"],kTime:["用时（秒）","Time (s)","시간(초)"],kPace:["节奏（次/分）","Pace (reps/min)","속도(회/분)"],
@@ -669,6 +674,24 @@ async function mCamOn(){
  }catch(e){$('mMsg').textContent=t('camErr')}
 }
 function mTracks(){if(mStream){mStream.getTracks().forEach(x=>x.stop());mStream=null}}
+const VLANG=['zh-CN','en-US','ko-KR'];
+function mSay(txt){
+ try{
+  if(!$('mVoice').checked||!window.speechSynthesis)return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=VLANG[L];u.rate=1;u.pitch=1.25;u.volume=1;
+  const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(VLANG[L].slice(0,2).toLowerCase()));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function mCheer(n){
+ let txt;
+ if(n%10===0)txt=t('kP10').replace('{n}',n);
+ else if(n%5===0)txt=t('kP5').replace('{n}',n);
+ else{const a=S.kP[L];txt=n+'，'+a[n%a.length]}
+ mSay(L===0?txt:txt.replace('，',', '));
+}
+try{$('mVoice').checked=localStorage.getItem('cpv_voice')!=='0'}catch(e){}
+$('mVoice').onchange=()=>{try{localStorage.setItem('cpv_voice',$('mVoice').checked?'1':'0')}catch(e){}if(!$('mVoice').checked&&window.speechSynthesis)speechSynthesis.cancel()};
 function mOff(){if(mSess)mEnd();cancelAnimationFrame(mRaf);mTracks();mx.clearRect(0,0,640,480);mPrev=null}
 function zoneAct(p,r){
  const cx_=p.x/10,cy_=p.y/10,rr=r/10;let n=0,m=0;
@@ -719,7 +742,7 @@ function mSkeletonStep(now){
   const inz=(P)=>pts.some(q=>Math.hypot(q.x-P.x,q.y-P.y)<=R),inS=inz(mSP),inT=inz(mTP);
   pts.forEach(q=>{mx.beginPath();mx.arc(q.x,q.y,9,0,7);mx.strokeStyle='#fff';mx.lineWidth=3;mx.stroke()});
   mZones(inS,inT,R);
-  if(mSess){if(inT)mSess.reached=true;if(mSess.reached&&inS&&now-mSess.last>500){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}}
+  if(mSess){if(inT)mSess.reached=true;if(mSess.reached&&inS&&now-mSess.last>500){mSess.reps++;mCheer(mSess.reps);mSess.reached=false;mSess.last=now;mFx=now;mUi()}}
   mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,444,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
   mx.fillText(mSess?t('mReps')+' '+mSess.reps+(mSess.reached?'   → '+t('kLS'):'   → '+t('kLT')):t('kLS')+' → '+t('kLT'),12,462);
   return;
@@ -731,7 +754,7 @@ function mSkeletonStep(now){
  if(mSess){
   const hi=m.low?v<m.up:v>m.up,lo=m.low?v>m.down:v<m.down;
   if(hi)mSess.reached=true;
-  if(mSess.reached&&lo&&now-mSess.last>500){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}
+  if(mSess.reached&&lo&&now-mSess.last>500){mSess.reps++;mCheer(mSess.reps);mSess.reached=false;mSess.last=now;mFx=now;mUi()}
  }
  mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,444,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
  mx.fillText(m.txt+(mSess?'   '+t('mReps')+' '+mSess.reps+(mSess.reached?'  ↓':'  ↑'):''),12,462);
@@ -754,7 +777,7 @@ function mCircleStep(now){
  mZones(aS,aT,R);
  if(mSess&&mSP&&mTP){
   if(mAct.T>=2)mSess.reached=true;
-  if(mSess.reached&&mAct.S>=2&&now-mSess.last>600){mSess.reps++;mSess.reached=false;mSess.last=now;mFx=now;mUi()}
+  if(mSess.reached&&mAct.S>=2&&now-mSess.last>600){mSess.reps++;mCheer(mSess.reps);mSess.reached=false;mSess.last=now;mFx=now;mUi()}
   mx.fillStyle='rgba(90,50,140,.7)';mx.fillRect(0,0,640,36);mx.fillStyle='#fff';mx.font='20px system-ui,sans-serif';mx.textAlign='left';mx.textBaseline='middle';
   mx.fillText(t('mReps')+' '+mSess.reps+(mSess.reached?'   → S':'   → T'),12,19);
  }
@@ -781,6 +804,7 @@ $('mCam').onclick=()=>{if(!mStream)mCamOn()};
 $('mSw').onclick=()=>{mFace=mFace==='user'?'environment':'user';if(mStream)mCamOn()};
 $('mOff').onclick=mOff;
 $('mGo').onclick=()=>{
+ try{if($('mVoice').checked&&window.speechSynthesis){speechSynthesis.cancel();const w=new SpeechSynthesisUtterance(' ');w.volume=0;speechSynthesis.speak(w)}}catch(e){}
  if(!mStream){$('mMsg').textContent=t('kNeedCam');return}
  if(mKind==='ci'&&(!mSP||!mTP||Math.hypot(mTP.x-mSP.x,mTP.y-mSP.y)<2*(+$('mSens').value)+10)){$('mMsg').textContent=t('mNeed');return}
  if(mKind==='sk'&&!mLm){$('mMsg').textContent=t(mLmState===1?'kLoad':'kFail');return}
@@ -790,7 +814,7 @@ function mEnd(){
  const s=mSess;mSess=null;if(!s)return;
  const sec=mStats(s);if(s.reps>0)addLog({type:'marker',ex:s.kind==='sk'?+$('mEx').value:-1,reps:s.reps,sec,kind:s.kind});
 }
-$('mEnd').onclick=mEnd;
+$('mEnd').onclick=()=>{const n=mSess?mSess.reps:0;mEnd();if(n>0)mSay(t('kPE').replace('{n}',n))};
 $('mSens').oninput=()=>{$('vSens').textContent=$('mSens').value};$('vSens').textContent=$('mSens').value;
 $('mClr').onclick=()=>{mSP=null;mTP=null;mSetMode('S')};
 $('mEx').onchange=()=>{if(mSess)mEnd()};
